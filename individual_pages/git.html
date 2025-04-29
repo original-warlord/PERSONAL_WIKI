@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>GIT AND VSCODIUM CONNECTION</title>
+<body style="background-color: black;">
+<!-- Audio controls -->
+<!--
+<audio controls>
+    <source src="/Music/song.ogg" type="audio/ogg">   
+</audio>
+-->
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>GIT AND VSCODIUM</h1>
+<h3>GIT</h3>
+<p>To use VSCodium with Git on Fedora Linux, you'll need to install VSCodium and ensure Git is installed and configured. VSCodium is a fully open-source version of Visual Studio Code, and Git is a version control system essential for managing code changes. 
+     Here's a step-by-step guide:</p>
+
+
+<p>1. Install VSCodium: Go to the Software store and download/ install vscodium. It is a common use package and fully supported.</p>
+
+<p>2. Install Git: if you don't already have it. Most Fedora distros already have it. To verify if you have it, just run : git -v </p>
+
+
+<p>3. Configure Git:</p>
+<p>Global Git Configuration: Set your name and email for Git globally:</p>
+<pre>
+<textarea style="height: 54px; width: 432px;background-color: black; font-size: 18; color: green">
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+</textarea>
+</pre>
+
+<p>Associate VSCodium with Git's Diff Tool (Optional): If you want VSCodium to be used as the diff tool in Git, you can configure it in your .gitconfig file: </p>
+<pre>
+<textarea style="height: 51px; width: 578px;background-color: black; font-size: 18; color: green">
+git config --global diff.tool codium
+git config --global difftool.codium.cmd "codium --wait --diff $LOCAL $REMOTE"
+</textarea>
+</pre>
+
+<p>This will open the diff in VSCodium when you use git diff --tool or other Git diff commands. </p>
+<p>4. Integrate VSCodium with GitHub (Optional):</p>
+<p>Install the GitHub Extension: Search for the "GitHub" extension in VSCodium and install it. </p>
+<p>Sign in with a Personal Access Token: You'll need to create a Personal Access Token on GitHub and use it to sign in within VSCodium, as explained on GitHub's documentation. This allows VSCodium to interact with your GitHub account for features like pull requests, issues, and more. </p>
+
+<p>5. Verify Installation:</p>
+<p>Open VSCodium: Launch VSCodium.</p>
+<p>Create a Git Repository: Create a directory, navigate into it using the terminal, and initialize a Git repository:</p>
+<pre>
+<textarea style="height: 80px; width: 193px;background-color: black; font-size: 18; color: green">
+mkdir my-project
+cd my-project
+git init
+</textarea>
+</pre>
+
+
+<p>Make Changes and Commit: Modify a file in the project, stage the changes, and commit them:</p>
+<pre>
+     <textarea style="height: 64px; width: 255px;background-color: black; font-size: 18; color: green">
+echo "Hello, Git!" > test.txt
+git add test.txt
+git commit -m "Initial commit"
+</textarea>
+</pre>
+<p>Open in VSCodium: Open the project directory in VSCodium. You should see the Git integration features, including the Source Control pane. </p>
+<p>Now you should have VSCodium and Git set up and working together on your Fedora system. </p>
+
+<!--
+<pre>
+     <textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
+     x = 1
+     if x == 1:
+          # indented four spaces
+          print("x is 1.")
+     </textarea>
+     </pre>
+     <p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
+<!--
+<center>
+    <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
+</center>
+-->
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>

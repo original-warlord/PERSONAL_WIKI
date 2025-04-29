@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>COMPUTER BACKUPS</title>
+<body style="background-color: black;">
+<!-- Audio controls -->
+<!--
+<audio controls>
+    <source src="/Music/song.ogg" type="audio/ogg">   
+</audio>
+-->
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>COMPUTER BACKUPS WITH RSYNC</h1>
+<h3>COMPUTER BACKUPS WITH RSYNC</h3>
+<p>Title is kinda self explanitory, but this is how to backup your GNU+Linux computer with Rsync command.</p>
+<p>This will backup all the files, but will only update the files that changed, so it is far faster than a "Full backup"</p>
+<p>First create a folder in the external drive that you want to continuously back up. Mine is called "Fedora41_Desktop_Computer_Backup/continuous_backup_attempt/"</p>
+<p>Then do an initial transfer of all the files to the folder. Once that is completed, any subsequent updates will go quicker.</p>
+<p>Then it is off to the races by just updating the files with the following command.</p>
+<p>and use the --dry-run option first to see if any errors occur.</p>
+<pre>
+<textarea style="height: 54px; width: 813px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ rsync -ravd --dry-run /home/username/ /run/media/username/f5606c46-d889-4f29-a79a-802c792acba5/Fedora41_Desktop_Computer_Backup/continuous_backup_attempt/ && echo "Backup Complete"
+</textarea>
+</pre>
+
+<pre>
+<textarea style="height: 131px; width: 1053px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ rsync -ravd /home/username/ /run/media/username/f5606c46-d889-4f29-a79a-802c792acba5/Fedora41_Desktop_Computer_Backup/continuous_backup_attempt/ && echo "Backup Complete"
+
+or you can just do the whole drive
+
+user@fedora:~$ rsync -ravd / /run/media/username/f5606c46-d889-4f29-a79a-802c792acba5/Fedora41_Desktop_Computer_Backup/continuous_backup_attempt/ && echo "Backup Complete"
+</textarea>
+</pre>
+<p>The second command will scan every file, including user preferences. Don't forget that the "username" is the name of your account.</p>
+
+
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>

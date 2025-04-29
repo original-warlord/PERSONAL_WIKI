@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>ENCRYPTION KEYS</title>
+<body style="background-color: black;">
+<!-- Audio controls -->
+<!--
+<audio controls>
+    <source src="/Music/song.ogg" type="audio/ogg">   
+</audio>
+-->
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>CREATE AND ENCRYPTION KEY SETS</h1>
+<h3>SHORT WAY TO MAKE AN ENCRYPTION KEY SET IN GPG</h3>
+<p>This is the short way to make an encryption key set. Variations may occur based on distribution.</p>
+
+<h3>GENERATE A KEYSET</h3>
+<p>Open terminal and follow the list of commands :</p>
+<pre>
+<textarea style="height: 222px; width: 618px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg - -gen-key
+select: 1
+select: 1
+select size: 4096
+select (0) for infinity unless you want it to expire
+HIT “Y” to begin:
+Real Name: (yes enter your real name as it appears) John Doe
+Email Address: (the one you want tied to it as it appears) jdoe@gmail.com for
+example
+Comment: (any thing that can be used later to verify it is a legit key) Test Key
+ONCE YOU HIT ENTER THIS WILL SHOW UP
+“John Doe (Test Key) < jdoe@gmail.com >"
+</textarea>
+</pre>
+
+<p>Type O to create key</p>
+<p>it will ask you to type a PassPhrase 2x (make sure you copy this down and later attach it</p>
+<p>in a file with your key block so you don’t lose it)</p>
+<p>(you’ll have to do mouse clicks, open shit, watch a video etcetera to build up enough</p>
+<p>inertia to create a key and it will tell you how much is left. Once it completes you’ll</p>
+<p>have something that looks like this:</p>
+<pre>
+<textarea style="height: 218px; width: 617px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg: key D8FC66D2 marked as ultimately trusted
+public and secret key created and signed.
+pub 1024D/D8FC66D2 2005-09-08
+Key fingerprint = 95BD 8377 2644 DD4F 28B5 2C37 0F6E 4CA6 D8FC 66D2
+uid
+Dennis Kaarsemaker (Tutorial key) <dennis@kaarsemaker.net>
+sub 2048g/389AA63E 2005-09-08
+The key-id is D8FC66D2 (yours will be different).^^^^
+This is your key block
+NEXT IS OUTPUTTING YOUR PUBLIC (For someone to send you stuff. Make this
+Available to people) AND PRIVATE KEYS (for you to decrypt the stuff sent to you.
+Don’t give this out!)
+</textarea>
+</pre>
+<p> Next in terminal type:</p>
+<pre>
+<textarea style="height: 272px; width: 761px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg - -output publickey.asc - -export -a D8FC66D2 (substitute this for whatever the key
+name is)
+This will output the ascii file with the PGP Public file to your home folder
+next send your public key to ubuntu server
+user@fedora:~$ gpg - -send-keys - -keyserver.ubuntu.com D8FC66D2 (substitute this for whatever your
+key server name is)
+PRIVATE KEY
+user@fedora:~$ gpg - -edit-key D8FC66D2 (substitute this for whatever your key name is)
+select: 5
+once it is trusted
+user@fedora:~$ gpg - -export-secret-keys -a D8FC66D2 (substitute this for whatever your key name is)
+> secret.asc
+you can rename the secret.asc to anything like warumaprivatekey.asc
+ONCE you have these, save them to a folder with the original block.
+THEN import them to Kleopatra to encrypt and decrypt files via the clipboard.
+</textarea>
+</pre>
+
+
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>

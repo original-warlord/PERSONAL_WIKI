@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>WSL</title>
+<body style="background-color: black;">
+<!-- Audio controls -->
+<!--
+<audio controls>
+    <source src="/Music/song.ogg" type="audio/ogg">   
+</audio>
+-->
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>WINDOWS SUBSYSTEM LINUX - WSL</h1>
+
+<h3>INSTALLATION AND USAGE</h3>
+<p>Windows 10 and going forward, all come pre-installed with WSL. Installation and usage is easy.</p>
+<p>First open up search and verify WSL is actually installed and available.</p>
+<p>Then open a command prompt in Administrator mode.</p>
+<p>To fully install, us the following commands :</p>
+<pre>
+<textarea style="height: 29px; width: 220px;background-color: black; font-size: 18; color: green">
+C:\ wsl.exe --install
+</textarea>
+</pre>
+<p>The system will install and reboot. If it doesn't reboot, the install won't finalize until the next reboot.</p>
+<p>Once the reboot happens, you will need to install the OS into the container with this command :</p>
+<pre>
+<textarea style="height: 96px; width: 300px;background-color: black; font-size: 18; color: green">
+C:\ wsl.exe --install linuxOsName
+
+for example :
+
+C:\ wsl.exe --install Debian
+</textarea>
+</pre>
+
+<h3>USAGE</h3>
+<p>Once installed, you will need the following command to use it :</p>
+<pre>
+<textarea style="height: 94px; width: 242px;background-color: black; font-size: 18; color: green">
+C:\ wsl.exe -d linux_OS_Name
+
+for example :
+
+C:\ wsl.exe -d Debian
+</textarea>
+</pre>
+
+<p>Once the install and start up is complete, you'll be prompted to set up a username and password.</p>
+<p>The system will then display a GNU+Linux terminal user line and all the commands will work.</p>
+
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>

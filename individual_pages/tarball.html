@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>TARBALLS</title>
+<body style="background-color: black;">
+<!-- Audio controls -->
+<!--
+<audio controls>
+    <source src="/Music/song.ogg" type="audio/ogg">   
+</audio>
+-->
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>TARBALLS</h1>
+<h2>HOW TO TARBALL FILES</h2>
+<h3>TARBALLS</h3>
+<p>The follwoing is how to combine files into a tarball for compression and easy transmission :</p>
+<pre>
+Open up a terminal and enter the following command to combine multiple files :
+<textarea style="height: 50px; width: 461px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ tar -zcvf nameoffile.tar.gz file1 file2 file3
+</textarea>
+</pre>
+
+<p>By doing it this way, you or the recipient can later verify the list of the files in the tarball.</p>
+<p>Another way is to make a new folder and put the files into the folder then tarball the folder. This way will only show the folder during the verification.</p>
+<p>Once the files or folder are tarballed, you can encrypt the compressed file.</p>
+
+<h3>VERIFY THE FILES IN A TARBALL</h3>
+<p>To verify the files in a tarball, use this command :</p>
+<pre>
+<textarea style="height: 39px; width: 365px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ tar -tf nameoftarball.tar.gz
+</textarea>
+</pre>
+<p>You'll get something like this :</p>
+<pre>
+<textarea style="height: 98px; width: 186px;background-color: black; font-size: 18; color: green">
+user@fedora:~$
+file1
+file2
+file3
+....
+</textarea>
+</pre>
+<p>If it contains a folder, you will only receive the folder information and not the list of files in the folder.</p>
+<p>To view the extended details, Enter the following command :</p>
+<pre>
+<textarea style="height: 33px; width: 354px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ tar -tvf nameoftarball.tar.gz
+</textarea>
+</pre>
+<p>This will show you the read/write permissions and files sizes etc. Like this :</p>
+<pre>
+<textarea style="height: 80px; width: 453px;background-color: black; font-size: 18; color: green">
+user@fedora:~$
+-rw-r--r-- user/user 28355407 2018-08-11 23:33 file1.mp4
+-rw-r--r-- user/user       18 2025-03-27 19:28 file2
+-rw-r--r-- user/user        1 2025-03-27 19:29 file3.txt
+</textarea>
+</pre>
+
+<h3>UNTARBALL</h3>
+<p>To untarball, use the following command :</p>
+<pre>
+<textarea style="height: 33px; width: 354px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ tar -zxvf nameoftarball.tar.gz
+</textarea>
+</pre>
+<p>This will output the files or folder that was tarballed.</p>
+<p>If you want to output the files into a folder, use the following commands :</p>
+<pre>
+<textarea style="height: 70px; width: 364px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ mkdir nameoffolder
+user@fedora:~$ cd nameoffolder
+user@fedora:~$ tar -zxvf nameoftarball.tar.gz
+</textarea>
+</pre>
+<p>This will contain the files into a folder, unless you don't care where the files output.</p>
+
+<h3>COMPLEX TARBALL COMMANDS</h3>
+<p>You can also do all of the above with this same procedure in a complex command. Such as; </p>
+<pre>
+<textarea style="height: 43px; width: 938px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ mkdir nameoffolder && mv nameoftarball.tar.gz nameoffolder && cd nameoffolder && tar -zxvf nameoftarball.tar.gz
+</textarea>
+</pre>
+<p>This command will make a Folder, move the tarball into it, move you into the folder, then uncompress and untar the file.</p>
+<p>You can even extend this from point of creation to untar in the following complex command :</p>
+<pre>
+<textarea style="height: 57px; width: 1197px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ echo "Hello World" >> test.txt && tar -zcvf test.tar.gz test.txt && mkdir /locationoffolder/foldername && mv test.tar.gz /locationoffolder/foldername
+&& cd /locationoffolder/foldername && tar -zxvf test.tar.gz
+</textarea>
+</pre>
+<p>This puts the words Hello World into a newly created test.txt file, tarballs it, creates the directory, moves it, moves you, then untars it.</p>
+<p>For example, this is how the command would play out if pushing to an external drive : </p>
+<pre>
+<textarea style="height: 221px; width: 1008px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ echo "Test this testy test!" >> test.txt && tar -zcvf t.tar.gz test.txt && rm test.txt && mkdir test && mv t.tar.gz test && 
+tar -zcvf t.tar.gz test && rm -r test && mv t.tar.gz /run/media/username/f5606c46-d889-4f29-a79a-802c792acba5/ &&
+cd /run/media/username/f5606c46-d889-4f29-a79a-802c792acba5/ && tar -zxvf t.tar.gz && rm t.tar.gz && cd test 
+&& tar -zxvf t.tar.gz && rm t.tar.gz && cat test.txt && cd .. && rm -r test && cd /home/username/Desktop
+
+test.txt
+test/
+test/t.tar.gz
+test/
+test/t.tar.gz
+test.txt
+Test this testy test!
+</textarea>
+</pre>
+
+<h3>PROGRESS BAR</h3>
+<p>To add a progress bar, use the following command and remove the verbose option.</p>
+<pre>
+<textarea style="height: 52px; width: 648px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ tar -zcf - foldername/ | (pv -p --timer --rate --bytes > filename.tar.gz)
+259GiB 3:59:29 [79.4MiB/s] [               <=>                           ]
+</textarea>
+</pre>
+
+<p>For example, tarballing my old backing up my computer under Fedora41.</p>
+<pre>
+<textarea style="height: 105px; width: 1085px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ tar -zcf - Fedora41_Desktop_Computer_Backup/ | (pv -p --timer --rate --bytes > fedora41_backups.tar.gz) && echo "BACKUPS COMPLETE!"
+259GiB 3:59:29 [79.4MiB/s] [               <=>                           ]
+
+
+BACKUPS COMPLETE!
+</textarea>
+</pre>
+
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>

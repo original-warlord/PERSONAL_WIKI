@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>SSH RSYNC SFTP</title>
+<body style="background-color: black;">
+<!-- Audio controls -->
+<!--
+<audio controls>
+    <source src="/Music/song.ogg" type="audio/ogg">   
+</audio>
+-->
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>SSH, RSYNC, SFTP FILE TRANSFERS</h1>
+<p>To transfer files over a network via SSH and SFTP( SFTP GUI ), follow these steps :</p>
+<p>First make sure the sshd.service is on, you have the ip addresses, and available before connecting the ethernet.</p>
+<p>These are readily available on all GNU-Linux.</p>
+<pre>
+Use the following command to start the ssh service :
+<textarea style="height: 33px; width: 374px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo systemctl start sshd.service
+</textarea>
+You can use the "stop" command to shutdown the service at the end of the transfer.
+</pre>
+<h3>SFTP GUI</h3>
+<p>This is available in both Dolphin and Nautilus File Manager services.</p>
+<pre>
+Go to Nautilus ( The file manager for Gnome, Debian or Fedora )
+
+On the left side there is the "Network" connection, click on that
+
+In the search bar at the bottom type the following command :
+<textarea style="height: 76px; width: 478px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sftp://name_of_account@ip_address
+    for example
+user@fedora:~$ sftp://john_doe@192.168.0.139
+Then hit enter, then fill in the user account password
+</textarea>
+This will open the GUI of the file system and you can just drag & drop.
+</pre>
+
+<h3>SSH COMMAND LINE</h3> 
+<p>SCP Secure Copy Protocol - DEPRECIATED AND NO LONGER AVAILABLE</p>
+<p>SFTP SECURE FILE TRANSFER PROTOCOL - is super easy to use. Just remember that everything is from the</p>
+<p>perspective of the machine you're using.</p>
+<p>Connect to the receiving computer via ssh with the sftp command.</p>
+<p>Open a new terminal window and type the following command :</p>
+<pre>
+<textarea style="height: 122px; width: 590px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sftp jdoe@192.168.0.139
+
+and you'll receive a the following looking prompt after entering the password :
+
+user@fedora:~$ 
+sftp >
+</textarea>
+</pre>
+
+<p>From there you use the following commands :</p>
+
+
+<p>To receive a file, cd to the directory that holds the file. This command will pull whatever file into the directory </p>
+<p>your local computer is in. Sftp command line requires you to us the -r recursive command for a folder.</p>
+<pre>
+<textarea style="height: 68px; width: 218px;background-color: black; font-size: 18; color: green">
+sftp > get filename
+or
+sftp > get -r foldername
+</textarea>
+</pre>
+
+<p>To transfer a file from the local directory you are in, into the directory you are sftp'd into, use :</p>
+<pre>
+<textarea style="height: 68px; width: 218px;background-color: black; font-size: 18; color: green">
+sftp > put file
+or
+sftp > put -r foldername
+</textarea>
+</pre>
+
+<h3>RSYNC</h3>
+
+<p>To rsync a file to a directory on the receiving drive or computer use the following command</p>
+<p>to test the connection and transfer first :</p>
+<pre>
+<textarea style="height: 37px; width: 793px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ rsync -rahvdP --dry-run file-name-OR-directory-name jdoe@192.168.0.136:/destinationDirectory
+</textarea>
+</pre>
+<p>r = recursive,  a = archive, h = human readable for the size of the date so instead of kilobytes it is in MB or G,</p>
+<p> v = verbose, d = directory which updates the directories and deletes any old information,</p>
+<p> P = --partial or --progress = shows active transfer status with progress bar, --dry-run = test the connection without sending files,</p>
+
+<p>Once you test it and it runs solid, use the same command without --dry-run to send the files or folders.</p>
+<p>If you use the z option, it will add compression like tar.gz. That command looks like :</p>
+<pre>
+<textarea style="height: 37px; width: 743px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ rsync -rahvdzP file-name-OR-directory-name jdoe@192.168.0.136:/destinationDirectory
+</textarea>
+</pre>
+
+<h3>WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!</h3>
+<p>If this error has occurred use the following steps :</p>
+<p>On your host machine, edit the known_host file</p>
+<pre>
+<textarea style="height: 37px; width: 342px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo nano ~/.ssh/known_hosts
+</textarea>
+upon entering nano, delete any line with the old ip address and the new ip address if it was used previously. 
+</pre>
+<p>Once you do this then ssh again and accept the new fingerprint.</p>
+
+
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>

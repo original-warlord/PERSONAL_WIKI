@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>QUICK ENCRYPT/DECRYPT</title>
+<body style="background-color: black;">
+<!-- Audio controls -->
+<!--
+<audio controls>
+    <source src="/Music/song.ogg" type="audio/ogg">   
+</audio>
+-->
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>QUICK ENCRYPT AND DECRYPT WITH GPG</h1>
+<h3>TERMINAL COMMANDS FOR ENCRYPTION</h3>
+<p>This is the quick encryption and decryption commands for GPG.</p>
+<h3>IMPORTING PUBLIC KEY :</h3>
+<pre>
+<textarea style="height: 35px; width: 288px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg --import key.asc
+</textarea>
+</pre>
+
+<h3>ENCRYPT ASSYMETRIC :</h3>
+<pre>
+<textarea style="height: 35px; width: 723px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg --recipient dreadpirateadmin@dreadpirateadmin.com --armor --encrypt test.txt
+</textarea>
+</pre>
+
+<h3>ENCRYPT SYMMETRIC :</h3>
+<pre>
+<textarea style="height: 35px; width: 368px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg --symmetric -a filename.txt	
+</textarea>
+</pre>
+
+<h3>DECRYPT ASYMMETRIC :</h3>
+<pre>
+<textarea style="height: 106px; width: 716px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg -o outputfilename.txt inputfilename.txt.gpg
+
+user@fedora:~$ gpg -o outputfilename.txt inputfilename.txt.asc (this is for armored files)
+		WITH OTHER THAN DEFAULT
+user@fedora:~$ gpg -u jblck310@yahoo.com -o outputfilename.txt inputfilename.txt.asc.asc
+</textarea>
+</pre>
+
+<h3>DECRYPT SYMMETRIC :</h3>
+<pre>
+<textarea style="height: 35px; width: 553px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg --decrypt -o outputfilename.txt inputfilename.txt.asc
+</textarea>
+</pre>
+
+<h3>TO ENCRYPT A FOLDER SIMPLY TAR.GZ IT WITH THIS COMMAND :</h3>
+<pre>
+<textarea style="height: 35px; width: 469px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ tar -zcvf newfoldername.tar.gz NameOfDirectory/
+</textarea>
+</pre>
+<p>>THEN ENCRYPT LIKE A REGULAR FILE.</p>
+
+<h3>DECRYPT A FOLDER THEN UNTAR WITH THIS COMMAND :</h3>
+<pre>
+<textarea style="height: 35px; width: 360px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ tar -zxvf newfoldernam.tar.gz
+</textarea>
+</pre>
+
+<h3>SIGN DOC</h3>
+<p>FIRST CLEARSIGN THE UNENCRYPTED DOC</p>
+<pre>	
+<textarea style="height: 35px; width: 310px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg --clearsign myfile.txt
+</textarea>
+</pre>
+<p>THIS ADDS YOUR SIGNATURE IN THE DOC THEN DETACHED SIG DOC THAT HAS TO BE WITH THE FILE TO VERIFY</p>
+<pre>
+<textarea style="height: 35px; width: 461px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg --output doc.sig --sign -u ID#ORemail doc	
+</textarea>
+</pre>
+
+<p>LET US GENERATE A SHA256 SUM OF THE UNENCRYPTED FILE (ASSUMING IT IS NAMED MYFILE.TXT) AND SIGN THAT USING OUR PRIVATE KEY:</p>
+<pre>	
+<textarea style="height: 63px; width: 596px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ shasum -a 256 myfile.txt | awk '{print $1}' >myfile.txt.sha256sum
+	then
+user@fedora:~$ gpg --output myfile.txt.sha256sum.sig --sign myfile.txt.sha256sum
+</textarea>
+</pre>
+
+<h3>SIGN WITH A DIFFERENT THAN DEFAULT</h3>
+<pre>
+<textarea style="height: 35px; width: 692px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg --clearsign -u "John Black <jblck310@yahoo.com>" -u key2 -u key3 file.txt
+</textarea>
+</pre>
+
+<h3>VERIFY SIGNITURE</h3>
+<pre>
+<textarea style="height: 35px; width: 420px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg --verify myfile.txt.sha256sum.sig
+</textarea>
+</pre>
+<p>YOU SHOULD SEE SOMETHING LIKE THIS: </p>
+<pre>
+<textarea style="height: 127px; width: 688px;background-color: black; font-size: 18; color: green">
+	gpg: Signature made Tue 26 Sep 2017 09:10:22 PM SGT
+	gpg:                using RSA key ID 741A869EBC910BE2
+	gpg: Good signature from "Sender's name <sender.name@sendersdomain.com>" [unknown]
+	gpg: WARNING: This key is not certified with a trusted signature!
+	gpg:          There is no indication that the signature belongs to the owner.
+	Primary key fingerprint: 85AF 5410 058C FE1D 76DA  986F 910C B963 468A 0F16
+</textarea>
+</pre>
+<pre>
+	THEN RUN 
+<textarea style="height: 35px; width: 635px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg --output myfile.txt.sha256sum  --decrypt myfile.txt.sha256sum.sig
+</textarea>
+	AND THIS SHOULD GIVE YOU THE SAME RESULT OF THE VERIFY SIGNITURE
+</pre>
+
+<h3>DELETE KEYS:</h3>
+<pre>
+<textarea style="height: 45px; width: 490px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg --delete-secret-key "User Name"
+user@fedora:~$ gpg --delete-key "User Name"
+</textarea>
+</pre>
+
+
+
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>

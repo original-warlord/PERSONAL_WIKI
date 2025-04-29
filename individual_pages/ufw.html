@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>UFW UNCOMPLICATED FIREWALL</title>
+<body style="background-color: black;">
+<!-- Audio controls -->
+<!--
+<audio controls>
+    <source src="/Music/song.ogg" type="audio/ogg">   
+</audio>
+-->
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>UFW UNCOMPLICATED FIREWALL</h1>
+<h2>UFW</h2>
+<h3>UNCOMPLICATED FIREWALL</h3>
+<p>This is the worksheet for the Uncomplicated FireWall.</p>
+<p>First step is installation.</p>
+<pre>
+<textarea style="height: 158px; width: 455px;background-color: black; font-size: 18; color: green">
+Debian :
+user@debian:~$ sudo apt install ufw
+
+Fedora :
+user@fedora:~$ sudo dnf install snapd
+user@fedora:~$ sudo systemctl enable --now snapd.socket
+user@fedora:~$ sudo systemctl enable --now snapd.service
+user@fedora:~$ sudo dnf install ufw
+</textarea>
+</pre>
+<p>Before enabling the firewall : Allow all outgoing with the following commands, both are the same for Debian or Fedora : </p> 
+
+<pre>
+<textarea style="height: 34px; width: 378px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo ufw default allow outgoing
+</textarea>
+</pre>
+<p>then activate SSH, Port 443, Port 80 :</p>
+
+<pre>
+<textarea style="height: 65px; width: 387px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo ufw allow SSH
+user@fedora:~$ sudo ufw allow 443
+user@fedora:~$ sudo ufw allow 80
+</textarea>
+</pre>
+<p> Doing this in advance prevents getting locked out if you are setting </p>
+<p> up the service via ssh in a server etc. it is best to get into this</p> 
+<p> habit from the get go.</p>
+
+<h3>Enable the firewall :</h3>
+<pre>
+<textarea style="height: 47px; width: 431px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo systemctl enable --now ufw.service
+user@fedora:~$ sudo ufw enable
+</textarea>
+</pre>
+
+<h3>Status check :</h3>
+<pre>
+<textarea style="height: 35px; width: 286px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ systemctl status ufw
+</textarea>
+</pre>
+<p> it should show ACTIVE You can also run :</p>
+<pre> 
+<textarea style="height: 35px; width: 226px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ ufw status
+</textarea>
+</pre>
+
+<h3>MODIFICATIONS TO RUN VIRTUAL MACHINES THROUGH QEMU-KVM :</h3>
+
+<h3>Allow requirements :</h3>
+<pre>
+<textarea style="height: 207px; width: 574px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo ufw allow in on virbr0 ( or the interface of the vms )
+user@fedora:~$ sudo ufw allow out on virbr0
+
+user@fedora:~$ sudo nano /etc/ufw/sysctl.conf
+uncomment the line net/ipv4/ip_forward=1
+it should be the first line
+
+user@fedora:~$ sudo nano /etc/default/ufw
+go to : DEFAULT_FORWARD_POLICY="DROP" and change to "ACCEPT"
+
+user@fedora:~$ sudo ufw reload
+</textarea>
+</pre>
+
+<p>You should be good at this point.</p>
+
+<h3>USAGE :</h3>
+<pre>
+<textarea style="height: 35px; width: 286px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo ufw app list
+</textarea>
+</pre>
+ 
+<p> This will show the list of applications that are active and interactive.</p>
+<p> ( by default it disables everything, so it is best to set rules first. )</p>
+
+<h3>ALLOW</h3>
+<pre>
+<textarea style="height: 35px; width: 338px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo ufw allow program_name
+</textarea>
+</pre>
+<p> This will allow that program through the firewall</p>
+<p> each service allowed will create two instances</p>
+<p> IPV4 and IPV6 instances </p>
+
+<h3>DENY</h3>
+<pre>
+<textarea style="height: 35px; width: 333px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo ufw deny program_name
+</textarea>
+</pre>
+<p> This will deny that program from going through the firewall</p>
+
+<h3>LIMIT</h3>
+<pre> 
+<textarea style="height: 35px; width: 326px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo ufw limit program_name
+</textarea>
+</pre>
+<p> This will put a limited number of tries ( 6 or more attempts in 30 seconds )</p>
+<p> by that service before completely denied</p>
+
+<h3>PORT NUMBERS</h3> 
+<p> All of the above work with just the port numbers</p>
+
+<h3>STATUS</h3>
+<pre>
+<textarea style="height: 35px; width: 251px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo ufw status
+</textarea>
+</pre>
+<p> This shows a list of the services allowed through</p>
+
+<h3>STATUS NUMBERED</h3>
+<pre>
+<textarea style="height: 35px; width: 294px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo ufw status numbered
+</textarea>
+</pre>
+<p> This will list the services through the firewall, but they will be numbered</p>
+<p> for example [ 1 ] SSH IPV4</p>
+
+<h3>DELETE</h3>
+<pre>
+<textarea style="height: 35px; width: 437px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo ufw delete number_of_numbered_service
+</textarea>
+</pre>
+<p> This will delete that numbered service</p> 
+<p> for example sudo ufw delete 1</p> 
+<p> this will delete SSH IPV4 service that was listed</p>
+<p> if you do a follow up sudo ufw status or ufw status numbered it will update</p>
+<p> the list</p>
+
+<h3>LOGGING OFF</h3>
+<pre>
+<textarea style="height: 35px; width: 284px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo ufw logging off
+</textarea>
+</pre>
+<p> This will turn of the logging that shows up in 'journalctl -f'</p>
+
+<h3>GUFW</h3>
+<pre>
+<textarea style="height: 35px; width: 206px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo gufw
+</textarea>
+</pre>
+<p> This will activate the gui-front end for UFW</p>
+
+
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>

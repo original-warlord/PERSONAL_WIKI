@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>WINDOWS VMs</title>
+<body style="background-color: black;">
+<!-- Audio controls -->
+<!
+<audio controls>
+    <source src="/home/gauf/Music/song.ogg" type="audio/ogg">   
+</audio>
+>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>WINDOWS HOST VIRTUAL MACHINES WITH VIRTUALBOX</h1>
+<h3>HOW TO CREATE VIRTUAL MACHINES WITH A WINDOWS HOST</h3>
+<p>This is a step by step tutorial for creating, installing, and usage of virtual machines on a Windows Host computer.</p>
+<p>A few terms and definitions to help clarify the process :</p>
+<pre>
+<textarea style="height: 130px; width: 789px;background-color: black; font-size: 18; color: green">
+HOST MACHINE / HOST : The computer and operating system that holds and operates the virtual machines.
+
+GUEST MACHINE / GUEST : The operating system and computer operating inside the virtual machine manager.
+
+ORACLE VIRTUALBOX / VIRTUAL MACHINE MANAGER : The user interface to operate virtual machines. 
+
+ISO : An ISO is an operating system image; for example fedora41.iso.
+</textarea>
+</pre>
+
+<h3>DOWNLOAD AN OPERATING SYSTEM</h3>
+<p>Before we can create our first virtual machine, we need what is called an ISO.</p>
+<p>For this example, we will use the Fedora42 Operating system. It can be found at this website here<a href="https://fedoraproject.org/workstation/download">Fedora42</a></p>
+<p>The direct download for Fedora42 with Gnome48 desktop environment can be found here<a href="https://download.fedoraproject.org/pub/fedora/linux/releases/42/Workstation/x86_64/iso/Fedora-Workstation-Live-42-1.1.x86_64.iso">DIRECT DOWNLOAD FEDORA 42</a></p>
+<p>Once that is done, we can move on to downloading and installing Oracle VirtualBox.</p>
+
+<h3>ORACLE VIRTUALBOX INSTALLATION</h3>
+<p>First go to your browser and google Oracle VirtualBox <a href="https://www.virtualbox.org" target="_blank" rel="noopener noreferrer">ORACLE VIRTUALBOX WEBPAGE</a>then download the X86 version.<a href="https://www.virtualbox.org/wiki/Downloads#:~:text=Windows%20hosts" target="_blank" rel="noopener noreferrer">ORACLE VIRTUALBOX X86</a></p>
+<p>If you have Windows 10 or 11, you may run into the following error: Microsoft Visual C++... Redistributable... . Due to depreciated software, You'll need to download and install the following package<a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" target="_blank" rel="noopener noreferrer">MS Visual Studio C++ Redistributable X64</a></p>
+
+<p>GET VIRTUALBOX</p>
+<p><img src="1_oracle_vbox_get.jpg" alt="GET VIRTUALBOX" style="height: 500px; width: 700px" /></p>
+
+<p>MOVE TO THE DOWNLOADS FOLDER AND DOUBLE LEFT CLICK ON THE -WIN FILE. IT IS A .EXE EXECUTABLE WHICH WILL START THE INSTALLER.</p>
+<p><img src="2_go_to_downloads_folder_select_exe.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+
+<p>ONCE THE INSTALLER BEGINS, SELECT "NEXT" TO START THE INSTALLATION.</p>
+<p><img src="3_select_next_to_begin_installation.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+
+<p>NOW ACCEPT THE TERMS AND CLICK "NEXT".</p>
+<p><img src="4_accept_the_terms.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+
+<p>THE NEXT STEP ASKS FOR A SPECIFIC LOCATION, BUT IT WILL AUTO INSTALL AND SELECTING A DIFFERENT LOCATION ISN'T NECESSARY.</p>
+<p><img src="5_accept_the_location.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+
+<p>MOVING ON TO NETWORK ERROR ISSUES, JUST CLICK NEXT.</p>
+<p><img src="6_network_error_issue_temp.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+
+<p>IF YOU RUN WINDOWS 10 OR 11, YOU'LL SEE THE MISSING DEPENDANCIES WHICH IT WILL NOW INSTALL.</p>
+<p><img src="7_missing_dependancies.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+
+<p>CUSTOM SETUP IS THE NEXT SECTION, JUST CLICK "NEXT".</p>
+<p><img src="8_installs.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+
+<p>FINAL INSTALL STEP, CLICK "INSTALL".</p>
+<p><img src="9_final_install.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+
+<p>ONCE IT INSTALLS, JUST CLICK "FINISH".</p>
+<p><img src="10_completed_installation.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+
+
+
+<h3>CREATE A VIRTUAL MACHINE WITH VIRTUALBOX</h3>
+<p>The next steps are the instructions to build the virtual machine which will hold the operating system you choose to install.</p>
+
+<p>AT THE START, VIRTUALBOX WILL OFFER TWO OPTIONS; AS A NEW USER, CHOOSE "BASIC MODE".</p>
+<p><img src="11_select_basic_mode.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+
+<p>NEXT WE SET UP THE VIRTUAL MACHINE SPECIFICATIONS.</p>
+<p>Fill in the Name, Leave the folder for the VirtualBox alone, then select the folder where you have the ISO image.</p>
+<p><img src="12_after_new_select_install_iso.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+
+<p>NEXT IS MEMORY SELECTION AND USAGE.</p>
+<p>For the "Base Memory" use at lease 2G "2048 MB", but I would suggest 4G "4096 MB".</p>
+<p>For the CPU, use at bare minimum 2 CPU cores. VirtualBox doesn't allow for architecture like threading.</p>
+<p><img src="13_select_memory_and_cpus.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+
+<p>NEXT IS THE SIZE OF THE VIRTUAL MACHINE VIRTUAL HARDDRIVE SIZE.</p>
+<p>For GNU+Linux distributions, use a minimum of 20G and check the box for "Pre-allocate Full Size".</p>
+<p>This will fully expand the allocated memory off your harddrive. That way you don't have memory expansion issues.</p>
+<p><img src="14_size_of_vm_in_gigs.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+
+<p>LAST, CLICK FINISH AND THE MACHINE STARTS UP. NOW JUST INSTALL THE OPERATING SYSTEM LIKE NORMAL.</p>
+<p><img src="15_finish_setup.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+
+
+
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>COMMON TERMINAL COMMANDS</title>
+<body style="background-color: black;">
+<!-- Audio controls -->
+<!--
+<audio controls>
+    <source src="/Music/song.ogg" type="audio/ogg">   
+</audio>
+-->
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>GNU+LINUX/UNIX TERMINAL COMMANDS</h1>
+<p>This is a list of commonly used GNU+Linux terminal commands to navigate the terminal and explanations of usage.</p>
+
+<h3>SUDO AND SUDO SU</h3>
+<p>The sudo and sudo su commands change you from a standard user to a SuperUser. This allows you to install programs.</p>
+<pre>
+sudo and sudo su 
+<textarea style="height: 207px; width: 525px;background-color: black; font-size: 18; color: green">
+username@fedora:~$ sudo apt update
+[sudo] password for user: 
+here you would have to put in the sudo user password to run an update.
+
+username@fedora:~$ sudo su 
+[sudo] password for user:
+here you would have to put in the sudo user password and then if successful, you will be a root SuperUser
+root@fedora:~$
+
+root is the equivalent of Administrator in Windows
+
+</textarea>    
+</pre>
+
+<h3>APT (APTITUDE) AND DNF (DANDIFIED YUM [YELLOWDOG UPDATER, MODIFIED ])</h3>
+<p>The APT and DNF package managers are specific to the distribution of GNU+Linux you are using.</p>
+<p>APT is for Debian based operating systems [Puppy, Ubuntu, Mint]</p>
+<p>DNF and YUM are for RedHat Enterprise Linux (RHEL) [Fedora, CentOS, Qubes]</p>
+<pre>
+Usage for both :
+<textarea style="height: 114px; width: 435px;background-color: black; font-size: 18; color: green">
+Debian :
+username@debian:~$ sudo apt update && sudo apt upgrade -y
+
+Fedora :
+username@fedora:~$ sudo dnf install update
+</textarea>
+</pre>
+
+
+<h3>LS ( LIST )</h3>
+<p>In GNU+Linux or UNIX all files and folders are separate from Drives, are still referred to as directories.</p>
+<p>Drives are listed differently and we'll go over that in a follow up command.</p>
+<p>When you initially open terminal, also known as Konsole 0r Console, you will be dropped into the user home directory "~/".</p>
+<p>To list the files or folders, use the following command :</p>
+<pre>
+ls
+<textarea style="height: 63px; width: 502px;background-color: black; font-size: 18; color: green">
+username@fedora:~$ ls
+Desktop Documents Downloads Music Pictures Public Templates Videos
+</textarea>
+</pre>
+
+<h3>CD ( CHANGE DIRECTORIES )</h3>
+<p>The "cd" command means "change directory".</p>
+<pre>
+To use this command, do the following :
+cd name_of_directory
+
+
+To switch to the Desktop, do the following :
+
+cd Desktop
+
+and hit enter, this will move you to the Desktop.
+</pre>
+
+<h3>.. COMMAND TO CD</h3>
+<p>With the CD command, you can use the ".." or " " options to move through folders or directories.</p>
+<p>".." moves you back one full folder or directory.</p>
+<p>" " moves you back to the home directory.</p>
+<p>The usages looks like this :</p>
+<pre>
+<<textarea style="height: 312px; width: 589px;background-color: black; font-size: 18; color: green">
+username@fedora:~$ 
+change directories to Documents and into PERSONAL_WIKI
+username@fedora:~$ cd /Documents/PERSONAL_WIKI
+
+username@fedora:~/Documents/PERSONAL_WIKI$ 
+Now try out .. 
+username@fedora:~/Documents/PERSONAL_WIKI$ cd ..
+username@fedora:~/Documents$
+Now we are in the Documents folder or directory. Now let's go back to PERSONAL_WIKI  
+username@fedora:~/Documents$ cd PERSONAL_WIKI  
+
+username@fedora:~/Documents/PERSONAL_WIKI$ 
+Now let's go back directly to the home folder. 
+username@fedora:~/Documents/PERSONAL_WIKI$ cd 
+
+username@fedora:~$    
+</textarea>
+</pre>
+<h3>EXIT</h3>
+<p>The exit command in GNU+Linux/Unit terminal is identical to the "cls" command in Windows CMD. It will exit the terminal session.</p>
+<p>The following looks like this :</p>
+<pre>
+username@fedora:~$ exit
+</pre>
+
+<h3>MKDIR ( MAKE DIRECTORY )</h3>
+<p>The mkdir command is how you make a directory or folder.</p>
+<p>The usage of the command is as follows :</p>
+<pre>
+To make a folder called "hello"
+<textarea style="height: 31px; width: 310px;background-color: black; font-size: 18; color: green">
+username@fedora:~$ mkdir hello 
+</textarea>
+</pre>
+
+<h3>TOUCH</h3>
+<p>The touch command is a way to create a blank document or text file.</p>
+<p>The usage of the command is as follows :</p>
+<pre>
+<textarea style="height: 89px; width: 355px;background-color: black; font-size: 18; color: green">
+username@fedora:~$ touch test.txt 
+username@fedora:~$ ls
+test.txt 
+username@fedora:~$ 
+</textarea>
+</pre>
+
+<h3>RM ( REMOVE )</h3>
+<P>The remove command is used to delete files</P>
+<p>The usage of the delete command is as follows :</p>
+<pre>
+To delete the file called "test.txt"
+<textarea style="height: 61px; width: 261px;background-color: black; font-size: 18; color: green">
+username@fedora:~$ rm test.txt 
+username@fedora:~$ ls
+username@fedora:~$ 
+</textarea>
+Unlike Windows, you will not be given a choice. The file is permanently deleted.
+
+To remove a folder/ directory. You will have to add the "-r" option for 'recursive' which deletes the files or folders
+contained inside. Say you want to delete the folder from earlier called "hello", you would use this command :
+<textarea style="height: 49px; width: 255px;background-color: black; font-size: 18; color: green">    
+username@fedora:~$ rm -r hello 
+</textarea>
+
+</pre>
+
+<h3>IP ADDRESS ( IP ADDRESS AND NETWORK CONFIGURATION BRIEF )</h3>
+<p>The ip address command is used to get a brief display of the overview of the internet protocol configuration.</p>
+<p>The usage of the ip address is as follows :</p>
+<pre>
+<textarea style="height: 312px; width: 797px;background-color: black; font-size: 18; color: green">
+username@fedora:~$ ip address 
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.1.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+2: enp7s0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc fq_codel state DOWN group default qlen 1000
+    link/ether 9c:6b:00:8c:3f:ba brd ff:ff:ff:ff:ff:ff
+    altname enx9c6b008c3fba
+3: wlp8s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    link/ether 26:fe:d9:e0:32:62 brd ff:ff:ff:ff:ff:ff permaddr 64:d6:9a:1b:f7:ce
+    altname wlx64d69a1bf7ce
+    inet 192.168.1.136/24 brd 192.168.1.255 scope global dynamic noprefixroute wlp8s0
+       valid_lft 83437sec preferred_lft 83437sec
+    inet6 fe80::89c1:e01a:5b41:14d5/64 scope link noprefixroute 
+       valid_lft forever preferred_lft forever
+
+</textarea>
+</pre>
+
+
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>
