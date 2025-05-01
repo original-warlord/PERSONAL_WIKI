@@ -74,7 +74,170 @@ git commit -m "Initial commit"
 <p>Open in VSCodium: Open the project directory in VSCodium. You should see the Git integration features, including the Source Control pane. </p>
 <p>Now you should have VSCodium and Git set up and working together on your Fedora system. </p>
 
+<h3>COMMON GIT COMMANDS</h3>
+<pre>
 
+</pre>
+
+<h3>BRANCH</h3>
+<p>The branch command allows you to see what branches you have.</p>
+<p>If you use "git branch" without anything, it will just show you the branches.</p>
+<pre>
+     <textarea style="height: 64px; width: 255px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ git branch
+*main 
+ </textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>CHECKOUT</h3>
+<p>The checkout command is a command to shift between, add or delete branches</p>
+<p>To add a branch called "laptop" you will use this command :</p>
+<pre>
+     <textarea style="height: 55px; width: 353px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ git checkout -b laptop 
+Switched to a new branch 'laptop'
+     </textarea>
+</pre>
+<p>To switch back to the main branch, use the same command without -b and use 'main'.</p>
+<p>If you use the branch command then then the branch main, you will see this happen : </p>
+<pre>
+     <textarea style="height: 159px; width: 373px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ git branch
+* laptop
+  main
+user@fedora:~$ git checkout main 
+Switched to branch 'main'
+user@fedora:~$ git branch 
+* main
+  laptop 
+  </textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>MERGE</h3>
+<p>The merge command is used to merge your branches together.</p>
+<pre>
+     <textarea style="height: 115px; width: 345px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ git merge laptop 
+Merge made by the 'recursive' strategy.
+README.md       | 2 ++
+projectfile.txt | 1 +
+2 files changed, 3 intertions(+)
+create mode 100644 projectfile.txt 
+    </textarea>
+</pre>
+<h3>STATUS</h3>
+<p>The status command outputs the current status; if any changes, adds, or deletes have been made.</p>
+<p>The subclasses will show this :</p>
+<pre>
+     <textarea style="height: 244px; width: 535px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ git status 
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   PERSONAL_WIKI/Wiki_Homepage.html
+	modified:   PERSONAL_WIKI/individual_pages/git.html
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	PERSONAL_WIKI/individual_pages/git_and_github.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+    </textarea>
+</pre>
+<p>Say we add the Wiki_Homepage.html to a staged for commit:</p>
+<pre>
+     <textarea style="height: 265px; width: 654px;background-color: black; font-size: 18; color: green">
+          user@fedora:~$ git add PERSONAL_WIKI/Wiki_Homepage.html 
+          user@fedora:~$ git status
+          On branch main
+          Changes to be committed:
+            (use "git restore --staged <file>..." to unstage)
+               modified:   PERSONAL_WIKI/Wiki_Homepage.html
+          
+          Changes not staged for commit:
+            (use "git add <file>..." to update what will be committed)
+            (use "git restore <file>..." to discard changes in working directory)
+               modified:   PERSONAL_WIKI/individual_pages/git.html
+          
+          Untracked files:
+            (use "git add <file>..." to include in what will be committed)
+               PERSONAL_WIKI/individual_pages/git_and_github.html
+     </textarea>     
+</pre>
+<p>The wiki Wiki_Homepage then will change color based on your system settings indicating that it has been staged.</p>
+<pre>
+
+</pre>
+<h3>COMMIT</h3>
+<p>The commit command will add the changes permanently to the branch, but can be branched off later, if needed.</p>
+<p>Let's commit the Wiki_Homepage to the branch.</p>
+<pre>
+     <textarea style="height: 85px; width: 478px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ git commit -m "Added changes to the Homepage."
+git commit -m "Added changes to the Homepage."
+[main ed1ccbb] Added changes to the Homepage.
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     </textarea>
+</pre>
+
+<p>Before we push the changes, let's delete the 'laptop' branch as it isn't needed.</p>
+<pre>
+     <textarea style="height: 46px; width: 278px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ git branch -d laptop 
+Deleted branch laptop (was 4f8a6d1).
+     </textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>PUSH</h3>
+<p>Now let's push these changes to the repository on github.</p>
+<pre>
+     <textarea style="height: 226px; width: 516px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ git push main main 
+fatal: cannot exec '/usr/bin/ksshaskpass': No such file or directory
+Username for 'https://github.com':username  
+Password for 'https://username@github.com': 
+Enumerating objects: 260, done.
+Counting objects: 100% (260/260), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (234/234), done.
+Writing objects: 100% (260/260), 13.53 MiB | 856.00 KiB/s, done.
+Total 260 (delta 41), reused 151 (delta 9), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (41/41), done.
+To https://github.com/username/nameofrepo
+ + df4a2a1...ed1ccbb main -> main
+    </textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>FETCH</h3>
+<p>The fetch command will fetch the most current updates from the remote repository.</p>
+<p>The files must be added and committed to be used in the branch. Otherwise, create a new branch and work them as needed.</p>
+<pre>
+     <textarea style="height: 69px; width: 381px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ git fetch 
+From https://github.com/username/repo-name
+   a8a6cfc..df4a2a1  main       -> origin/main
+    </textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>PULL</h3>
+<p>The pull command pulls the most current files from the repository.</p>
+<pre>
+     <textarea style="height: 35px; width: 383px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ git pull remote username/repo-name 
+     </textarea>
+</pre>
+<p>This will give a similar printout as fetch does, but it completely downloads the repo to the folder.</p>
 
 <!--
 <pre>
