@@ -8,6 +8,9 @@ As such, I started to create pages for them as a project. Now, I'm working on
 testing out git and github with it, to make it easier for them to get updated
 versions of this wiki.
 
+This is an ever expanding resource mostly for them to being able to download
+and use off-line without the need for viewing directly from github.
+
 That is pretty much it.
 
 Original-Warlord
