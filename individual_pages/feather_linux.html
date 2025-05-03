@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>FEATHER WALLET</title>
+<body style="background-color: black;">
+<!-- Audio controls -->
+<!--
+<audio controls>
+    <source src="/Music/song.ogg" type="audio/ogg">   
+</audio>
+-->
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>FEATHER WALLET FOR GNU+LINUX</h1>
+<h3>HOW TO DOWNLOAD AND INSTALL FEATHER MONERO CRYPTO WALLET</h3>
+<h3>DOWNLOADS</h3>
+<p>This page is a download and install instruction for the Feather crypto wallet for Monero privacy coin.</p>
+<p>Here is the official link to learn about the <a href="https://www.featherwallet.org">Feather Wallet</a>.</p>
+<p>To download the correct copy, you'll need to go to the official download page<a href="https://www.featherwallet.org/download/">FEATHER DOWNLOAD PAGE</a></p>
+<p>You will need to download the <a href="https://featherwallet.org/files/releases/linux-appimage-a/feather-2.8.1-a.AppImage">APPIMAGE</a>, the <a href="https://featherwallet.org/files/releases/linux-appimage-a/feather-2.8.1-a.AppImage.asc">SIGNATURE ASC</a>, and the <a href="https://raw.githubusercontent.com/feather-wallet/feather/master/utils/pubkeys/featherwallet.asc">SIGNING KEY</a></p>
+<pre>
+
+</pre>
+<h3>INSTALL INSTRUCTIONS</h3>
+<p>Copy all three to a new folder, but keep them together.</p>
+<p>Either open a terminal and cd to the location or open a terminal in the folder directory. Next import the gpg key with the following command :</p>
+<pre>
+<textarea style="height: 36px; width: 357px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg --import featherwallet.asc
+</textarea>
+</pre>
+<p>You should receive an output like this :</p>
+<pre>
+<textarea style="height: 54px; width: 659px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg --import featherwallet.asc
+gpg: key 0x1F76E155CEFBA71C: public key "FeatherWallet <dev@featherwallet.org>" imported
+</textarea>
+</pre>
+
+<p>Now enter the following command :</p>
+<pre>
+<textarea style="height: 30px; width: 400px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg --list-keys dev@featherwallet.org
+</textarea>
+</pre>
+
+<p>You should receive the following key fingerprint verification :</p>
+<pre>
+<textarea style="height: 45px; width: 528px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg --list-keys dev@featherwallet.org
+Key fingerprint = 8185 E158 A333 30C7 FD61 BC0D 1F76 E155 CEFB A71C
+</textarea>
+</pre>
+
+<p>Now check the AppImage.asc to verify it is untampered or unaltered :</p>
+<pre>
+<textarea style="height: 30px; width: 417px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg --verify feather-x.x.x.AppImage.asc
+</textarea>
+</pre>
+<p>Replace the "x.x.x.x" with the actual numbers on the AppImage.</p>
+
+<p>You should receive an output that verifies it and it will look like this :</p>
+<pre>
+<textarea style="height: 50px; width: 552px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gpg --verify feather-x.x.x.AppImage.asc
+gpg: Good signature from "FeatherWallet <dev@featherwallet.org>" [unknown]
+</textarea>
+</pre>
+
+<h3>STARTING FEATHER WALLET</h3>
+<p>Once you have verified and received good signatures, you need to change the AppImage to a run-able image by doing the following :</p>
+<p>Right click on the AppImage -> Select Properties -> Select Permissions.</p>
+<p>In the Permission tab, check the box that says "Allow executing file as program".</p>
+<p>Close the properties and double click the AppImage to start it. If it doesn't</p>
+<p>start, right click and select "Run".</p>
+
+<!--
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
+<!--
+<center>
+    <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
+</center>
+-->
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>
