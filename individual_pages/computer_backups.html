@@ -28,17 +28,17 @@ pre {text-align: center;font-size: 18;color: green;}
 <p>and use the --dry-run option first to see if any errors occur.</p>
 <pre>
 <textarea style="height: 54px; width: 813px;background-color: black; font-size: 18; color: green">
-user@fedora:~$ rsync -ravd --dry-run /home/username/ /run/media/username/f5606c46-d889-4f29-a79a-802c792acba5/Fedora41_Desktop_Computer_Backup/continuous_backup_attempt/ && echo "Backup Complete"
+user@fedora:~$ rsync -rahvudP --dry-run /home/username/ /run/media/username/f5606c46-d889-4f29-a79a-802c792acba5/Fedora41_Desktop_Computer_Backup/continuous_backup_attempt/ && echo "Backup Complete"
 </textarea>
 </pre>
 
 <pre>
 <textarea style="height: 131px; width: 1053px;background-color: black; font-size: 18; color: green">
-user@fedora:~$ rsync -ravd /home/username/ /run/media/username/f5606c46-d889-4f29-a79a-802c792acba5/Fedora41_Desktop_Computer_Backup/continuous_backup_attempt/ && echo "Backup Complete"
+user@fedora:~$ rsync -rahvudP /home/username/ /run/media/username/f5606c46-d889-4f29-a79a-802c792acba5/Fedora41_Desktop_Computer_Backup/continuous_backup_attempt/ && echo "Backup Complete"
 
 or you can just do the whole drive
 
-user@fedora:~$ rsync -ravd / /run/media/username/f5606c46-d889-4f29-a79a-802c792acba5/Fedora41_Desktop_Computer_Backup/continuous_backup_attempt/ && echo "Backup Complete"
+user@fedora:~$ rsync -rahvudP / /run/media/username/f5606c46-d889-4f29-a79a-802c792acba5/Fedora41_Desktop_Computer_Backup/continuous_backup_attempt/ && echo "Backup Complete"
 </textarea>
 </pre>
 <p>The second command will scan every file, including user preferences. Don't forget that the "username" is the name of your account.</p>

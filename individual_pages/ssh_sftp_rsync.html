@@ -91,18 +91,19 @@ sftp > put -r foldername
 <p>to test the connection and transfer first :</p>
 <pre>
 <textarea style="height: 37px; width: 793px;background-color: black; font-size: 18; color: green">
-user@fedora:~$ rsync -rahvdP --dry-run file-name-OR-directory-name jdoe@192.168.0.136:/destinationDirectory
+user@fedora:~$ rsync -rahvduP --dry-run file-name-OR-directory-name jdoe@192.168.0.136:/destinationDirectory
 </textarea>
 </pre>
 <p>r = recursive,  a = archive, h = human readable for the size of the date so instead of kilobytes it is in MB or G,</p>
 <p> v = verbose, d = directory which updates the directories and deletes any old information,</p>
+<p>u = update, which excludes any files or folders that weren't updated. Thus saving time.</p>
 <p> P = --partial or --progress = shows active transfer status with progress bar, --dry-run = test the connection without sending files,</p>
 
 <p>Once you test it and it runs solid, use the same command without --dry-run to send the files or folders.</p>
 <p>If you use the z option, it will add compression like tar.gz. That command looks like :</p>
 <pre>
 <textarea style="height: 37px; width: 743px;background-color: black; font-size: 18; color: green">
-user@fedora:~$ rsync -rahvdzP file-name-OR-directory-name jdoe@192.168.0.136:/destinationDirectory
+user@fedora:~$ rsync -rahvduzP file-name-OR-directory-name jdoe@192.168.0.136:/destinationDirectory
 </textarea>
 </pre>
 
