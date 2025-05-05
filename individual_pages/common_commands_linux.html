@@ -21,6 +21,56 @@ pre {text-align: center;font-size: 18;color: green;}
 <h1>GNU+LINUX/UNIX TERMINAL COMMANDS</h1>
 <p>This is a list of commonly used GNU+Linux terminal commands to navigate the terminal and explanations of usage.</p>
 
+<h3>MAN AND HELP</h3>
+<p>The "man" and "help" commands are two of the most important commands. The "man" command opens the manual on the commands you can use in terminal and </p>
+<p>"help" command gives you a quick overview of the usage or structure of the command. We'll use the "sudo" command for these examples :</p>
+<pre>
+man sudo and sudo --help
+<textarea style="height: 643px; width: 1341px;background-color: black; font-size: 18; color: green">
+username@fedora:~$ man sudo
+SUDO(8)                                                                      System Manager's Manual                                                                     SUDO(8)
+
+NAME
+       sudo, sudoedit — execute a command as another user
+
+SYNOPSIS
+       sudo -h | -K | -k | -V
+       sudo -v [-ABkNnS] [-g group] [-h host] [-p prompt] [-u user]
+       sudo -l [-ABkNnS] [-g group] [-h host] [-p prompt] [-U user] [-u user] [command [arg ...]]
+       sudo  [-ABbEHnPS]  [-C  num]  [-D  directory]  [-g  group]  [-h  host]  [-p  prompt]  [-R  directory]  [-r  role]  [-t type] [-T timeout] [-u user] [VAR=value] [-i | -s]
+            [command [arg ...]]
+       sudoedit [-ABkNnS] [-C num] [-D directory] [-g group] [-h host] [-p prompt] [-R directory] [-r role] [-t type] [-T timeout] [-u user] file ...
+
+DESCRIPTION
+       sudo allows a permitted user to execute a command as the superuser or another user, as specified by the security policy.  The invoking user's real (not effective)  user-
+       ID is used to determine the user name with which to query the security policy.
+
+
+
+user@fedora:~$ sudo --help
+sudo - execute a command as another user
+
+usage: sudo -h | -K | -k | -V
+usage: sudo -v [-ABkNnS] [-g group] [-h host] [-p prompt] [-u user]
+usage: sudo -l [-ABkNnS] [-g group] [-h host] [-p prompt] [-U user]
+            [-u user] [command [arg ...]]
+usage: sudo [-ABbEHkNnPS] [-r role] [-t type] [-C num] [-D directory]
+            [-g group] [-h host] [-p prompt] [-R directory] [-T timeout]
+            [-u user] [VAR=value] [-i | -s] [command [arg ...]]
+usage: sudo -e [-ABkNnS] [-r role] [-t type] [-C num] [-D directory]
+            [-g group] [-h host] [-p prompt] [-R directory] [-T timeout]
+            [-u user] file ...
+
+Options:
+  -A, --askpass                 use a helper program for password prompting
+  -b, --background              run command in the background
+
+</textarea>
+
+</pre>
+
+
+
 <h3>SUDO AND SUDO SU</h3>
 <p>The sudo and sudo su commands change you from a standard user to a SuperUser. This allows you to install programs.</p>
 <pre>
