@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>KDE DESKTOP</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../Wiki_Homepage.html">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>GNOME TO KDE DESKTOP</h1>
+<h3>ADD THE KDE DESKTOP</h3>
+<p>In Fedora 42, adding the KDE desktop is simple and straight forward.</p>
+<p>First step is adding the software, you can use the following commands :</p>
+<pre>
+<textarea style="height: 106px; width: 711px;background-color: black; font-size: 18; color: green">
+sudo group install kde-desktop-environment
+
+Then once the install completes :
+
+sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
+</textarea>
+</pre>
+<pre>
+
+</pre>
+
+<p>Once the reboot completes and the login screen starts, click on your username then a settings</p>
+<p>cog will appear in the lower right corner. You can select "Plasma 6" from there.</p>
+
+<h3>IF ISSUES WITH ENVIRONMENT HAPPEN</h3>
+<p>If issues occur with the desktop environment, you may need to switch display managers, but it is rare.</p>
+<p>To switch between the display managers, use the following command :</p>
+<pre>
+<textarea style="height: 100px; width: 705px; background-color: black; font-size: 18; color: green">
+sudo systemctl enable --force sddm.service
+
+Once it completes, use the following :
+
+sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+
+<h3>SWITCHING WINDOWS SYSTEM FROM WAYLAND TO X11</h3>
+<p>Some software doesn't fully support Wayland yet, but it is becoming more rare.</p>
+<p>If you need to fall back to the old X11 Window System, use the following command :</p>
+<pre>
+<textarea style="height: 35px; width: 1028px; background-color: black; font-size: 18; color: green">
+sudo dnf install update && sudo dnf upgrade -y && sudo dnf install plasma-workspace-x11 -y && sudo dnf autoremove -y && sudo reboot -h now
+
+</textarea>
+</pre>
+
+
+<!--
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
+<!--
+<center>
+    <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
+</center>
+-->
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>
