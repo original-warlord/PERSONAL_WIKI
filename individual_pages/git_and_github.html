@@ -94,6 +94,33 @@ move into the folder then use the following commands :
         git push -f main main 
     </textarea>
 </pre>
+
+<h3>UPDATE THE PERSONAL ACCESS TOKEN</h3>
+<p>Updating the personal access token takes a few steps between Github and Git at the command line/ terminal line.</p>
+
+<p>Step 1 :</p>
+<p>First update the Github token : </p>
+<p>Go to your personal Github page => then to your icon for the dropdown menu :</p>
+<p>Go to 'Settings' => 'Account' => 'Developer Settings' => 'Personal Access Token' :</p>
+<p>Go to 'Tokens (classic)' => Click on the expiration date of the old token => 'Generate New Token' :</p>
+<p>A new token will populate with the option and instruction to copy then new toke. :</p>
+<p>Copy and paste the new token to a safe place.</p>
+<pre>
+
+</pre>
+<p>Step 2 :</p>
+<p>Next, you'll need to remove the personal access token from your git repository files.</p>
+<p>Open your terminal in the location of the main Github repository files location :</p>
+<p>Use the following command to remove the old token :</p>
+<pre>
+<textarea style="height: 35px; width: 299px;background-color: black; font-size: 18; color: green">
+user@fedora:~/ rm -rf ~/.git-credentials
+</textarea>
+</pre>
+<p>Once you do that, all you have to do is use any git command that interacts with github :</p>
+<p>'Git pull', 'git fetch', 'git push' and the system will require you to re-enter your</p>
+<p>username and password(personal access token). You'll need to complete this task at any computer you use.</p>
+
 <!--
 <pre>
 <textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
