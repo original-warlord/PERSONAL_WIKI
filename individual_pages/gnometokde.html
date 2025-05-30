@@ -62,6 +62,46 @@ sudo dnf install update && sudo dnf upgrade -y && sudo dnf install plasma-worksp
 </textarea>
 </pre>
 
+<h3>REMOVE KDE</h3>
+<p>If you don't want KDE and want to go back to Gnome, use the following commands :</p>
+<pre>
+<textarea style="height: 35px; width: 360px; background-color: black; font-size: 18; color: green">
+sudo dnf group remove kde-desktop-environment -y
+</textarea>
+</pre>
+<p>Now you'll have to update and upgrade :</p>
+<pre>
+<textarea style="height: 35px; width: 695px; background-color: black; font-size: 18; color: green">
+sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
+
+</textarea>
+</pre>
+<p>You may have to do this a couple of times until you no longer get the need to update or upgrade anything.</p>
+<pre>
+
+</pre>
+<h3>RESET THE GNOME ICONS</h3>
+<p>Once you get through all of that, you'll need to reset the gnome desktop environment icons and settings back to normal. Use the following command :</p>
+
+<pre>
+<textarea style="height: 35px; width: 405px; background-color: black; font-size: 18; color: green">
+gsettings reset org.gnome.desktop.interface icon-theme
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+
+<p>Now just update and upgrade then reboot to reset everything :</p>
+<pre>
+<textarea style="height: 35px; width: 695px; background-color: black; font-size: 18; color: green">
+sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
+
+</textarea>
+</pre>
+
+<p>You should be all set!</p>
 
 <!--
 <p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
