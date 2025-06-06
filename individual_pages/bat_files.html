@@ -25,14 +25,14 @@ pre {text-align: center;font-size: 18;color: green;}
 <p>If you've read the <a href="common_commands_windows.html" style="color: blue">COMMON CMD COMMAND LINE COMMANDS</a> you'll know about the commands in the string, but let's break it down.</p>
 <p>The whole command is as follows :</p>
 <pre>
-<textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
+<textarea style="height: 75px; width: 786px;background-color: black; font-size: 18; color: green">
 C:\Users\name_of_user_account> cd Desktop & echo start %windir%\SYSWOW64\cmd.exe /c explorer
 "https://drive.google.com/drive/folders/stringID?usp=sharing" > test.txt & move test.txt Personal_wiki.bat
 & Personal_wiki.bat & exit
 </textarea>
 </pre>
 <pre>
-<textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
+<textarea style="height: 580px; width: 825px;background-color: black; font-size: 18; color: green">
 
 cd Desktop = Change Directory to the Desktop
 This is where the bat file will be created, it is just easier to be here first and is less confusing
@@ -73,8 +73,9 @@ exit = after everything completes, completely close out all or any remaining cmd
 </pre>
 <p>In plain english it means the following :</p>
 <p>Change to the Desktop, put the following command of "start %windir%\SYSWOW64\cmd.exe /c explorer
-"https://drive.google.com/drive/folders/stringID?usp=sharing" " into a text file called test.txt. Next</p>
-<p>change the name of test.txt to Personal_wiki.bat. Execute the Personal_wiki.bat file.</p>
+"https://drive.google.com/drive/folders/stringID?usp=sharing" "</p>
+<p>into a text file called test.txt.</p>
+<p>Next, change the name of test.txt to Personal_wiki.bat. Execute the Personal_wiki.bat file.</p>
 <p>When Personal_wiki.bat executes it opens a cmd that runs the command to open a webbrowser to the link</p>
 <p>Once the link opens, the cmd window closes.</p>
 <pre>
