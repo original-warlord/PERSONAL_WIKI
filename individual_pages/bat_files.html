@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Template designed for the use on personal directory -->
 <html lang="en">
-    <title>TESTS</title>
+    <title>BAT FILES</title>
 <body style="background-color: black;">
 <nav>
  <a href="../Wiki_Homepage.html" style="color: blue">HOME</a>
@@ -15,20 +15,76 @@ p {text-align: center;font-size: 18;color: green;}
 pre {text-align: center;font-size: 18;color: green;}
 </style>
 
-<h1>TOPIC</h1>
-<h2>TESTY</h2>
-<h3>SECTION HEADER</h3>
-<p>Testing the section header paragraph.</p>
+<h1>WINDOWS BAT FILES</h1>
+<h3>WHAT ARE BAT FILES</h3>
+<p>Bat files or Batch Files are command files to run commands or operations in the Windows Operating System.</p>
+<pre>
+
+</pre>
+<h3>BUILD THE BAT FILE YOU RECEIVED</h3>
+<p>If you've read the <a href="common_commands_windows.html" style="color: blue">COMMON CMD COMMAND LINE COMMANDS</a> you'll know about the commands in the string, but let's break it down.</p>
+<p>The whole command is as follows :</p>
 <pre>
 <textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
-x = 1
-if x == 1:
-     # indented four spaces
-     print("x is 1.")
+C:\Users\name_of_user_account> cd Desktop & echo start %windir%\SYSWOW64\cmd.exe /c explorer
+"https://drive.google.com/drive/folders/stringID?usp=sharing" > test.txt & move test.txt Personal_wiki.bat
+& Personal_wiki.bat & exit
 </textarea>
 </pre>
-<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+<pre>
+<textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
 
+cd Desktop = Change Directory to the Desktop
+This is where the bat file will be created, it is just easier to be here first and is less confusing
+for first time coders.
+
+& = is used to connect multiple commands together. It means complete this next even if previous fails.
+
+echo = output the following
+
+start = start a cmd window
+
+%windir%\SYSWOW64\cmd.exe = open the cmd command line from the directory it is stored anywhere in the system.
+
+/c = close the running cmd once the next command operates.
+
+explorer = open the native browser in the system to the following location.
+"https://drive.google.com/drive/folders/stringID?usp=sharing"
+
+> = create the name of the file and push all the previous into the name of the next file
+> test.txt ( will push everything into a file name called test.txt )
+
+& = combine the previous commands and do the next commands.
+
+move = change the name of the next file to the following name.
+test.txt Personal_wiki.bat = changes the name of test.txt into Personal_wiki.bat
+
+& = combine the previous commands and do the next commands.
+
+Personal_wiki.bat = just naming a file tells the system to run the command, like run or ./ in GNU+Linux.
+
+& = combine the previous commands and do the next commands.
+
+exit = after everything completes, completely close out all or any remaining cmd windows.
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>In plain english it means the following :</p>
+<p>Change to the Desktop, put the following command of "start %windir%\SYSWOW64\cmd.exe /c explorer
+"https://drive.google.com/drive/folders/stringID?usp=sharing" " into a text file called test.txt. Next</p>
+<p>change the name of test.txt to Personal_wiki.bat. Execute the Personal_wiki.bat file.</p>
+<p>When Personal_wiki.bat executes it opens a cmd that runs the command to open a webbrowser to the link</p>
+<p>Once the link opens, the cmd window closes.</p>
+<pre>
+
+</pre>
+<p>The purpose of creating a bat file on the desktop is to create a sort of permanent link to the location of the downloadable folder to the wiki.</p>
+
+<!--
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
 <!--
 <center>
     <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
