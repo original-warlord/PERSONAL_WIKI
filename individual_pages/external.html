@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>EXTERNAL HARDDRIVE</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+q {color: magenta;}
+</style>
+
+<h1>EXTERNAL HARDDRIVE ISSUE</h1>
+<h3>FIX EXTERNAL HARDDRIVE MOUNT ERROR FOR NTFS FORMATTED DRIVE</h3>
+<p>There is a known mounting issue with External Harddrives with NTFS formatting between different GNU+Linux OSs. Here are the steps to solve it.</p>
+<p>First, plug in the drive and open a terminal. The use the following steps :</p>
+<pre>
+
+</pre>
+<h3>STEP 1</h3>
+<h3>LSBLK</h3>
+<p>Use the "lsblk" command to get the directories and locate your external drive by size or designation. </p>
+<pre>
+<textarea style="height: 250px; width: 521px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ lsblk
+NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sda           8:0    0   1.8T  0 disk
+└─sda1        8:1    0   1.8T  0 part /run/media/user/Backups
+zram0       251:0    0     8G  0 disk [SWAP]
+nvme0n1     259:0    0   1.8T  0 disk
+├─nvme0n1p1 259:1    0     1G  0 part /boot
+└─nvme0n1p2 259:2    0   1.8T  0 part /home
+                                      /
+nvme1n1     259:3    0 931.5G  0 disk
+├─nvme1n1p1 259:4    0   100M  0 part /boot/efi
+├─nvme1n1p2 259:5    0    16M  0 part
+├─nvme1n1p3 259:6    0 930.6G  0 part
+└─nvme1n1p4 259:7    0   800M  0 part
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>STEP 2</h3>
+<h3>IDENTIFY THE EXTERNAL DRIVE</h3>
+<p>In this use case, we'll use the <q>/dev/sda</q> disk as it is marked as <q>Backups</q>. The drive name may be different for you.</p>
+<pre>
+<textarea style="height: 65px; width: 470px;background-color: black; font-size: 18; color: magenta">
+NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sda           8:0    0   1.8T  0 disk
+└─sda1        8:1    0   1.8T  0 part /run/media/user/Backups
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>STEP 3</h3>
+<h3>NTFSFIX</h3>
+<p>Use the "ntfsfix" command to fix the mounting connection between ntfs file system and GNU+Linux.</p>
+<p>You can do this for any external drive needed mounting.</p>
+<p>Remember that you need sudo and the drive to be mounted!</p>
+<pre>
+<textarea style="height: 35px; width: 286px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo ntfsfix /dev/sda
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>That should solve your problem!</p>
+
+
+<!--
+<pre>
+<textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
+
+</textarea>
+</pre>
+-->
+<!--
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
+<!--
+<center>
+    <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
+</center>
+-->
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>
