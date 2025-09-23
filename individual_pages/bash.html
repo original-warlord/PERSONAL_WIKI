@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>BASH</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>BASH AUTOMATED SCRIPTS</h1>
+<h3>WHAT ARE BASH SCRIPTS</h3>
+<p>Bash scripts or ".sh" files are applications that run multiple tasks when scripted for the Operating</p>
+<p>System. Fedora, Debian, Windows ".bat", and Macintosh all have different requirements to run their scripts.</p>
+<p>In this tutorial, we are covering GNU+Linux versions in the Fedora and Debian operating systems architecture.</p>
+
+<h3>OVERALL - CORE FUNCTION REQUIREMENTS</h3>
+<p>In the core function requirements across both architectures, there are similarities.</p>
+<p>For example are the headers, file naming requirements, and privileges requirements.</p>
+
+<h3>FILE NAMING CONVENTIONS</h3>
+<pre>
+<textarea style="height: 65px; width: 385px;background-color: black; font-size: 18; color: green">
+FILE NAMING CONVENTIONS :
+Bash files require the '.sh' file naming convention.
+For example : test.sh or abc.sh
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>HEADERS</h3>
+<pre>
+<textarea style="height: 145px; width: 755px;background-color: black; font-size: 18; color: green">
+HEADERS IN THE FILE :
+All GNU+Linux Bash files require the same headers to activate the file and run the scripted commands.
+The headers require a "she-bang" #! and the bash bin directories.
+The constructed header looks like this at the top left corner of the file :
+#!/bin/bash
+
+Followed by a space below then the beginning of the code in this line.
+</textarea>
+</pre>
+<pre>
+
+</pre>
+
+<h3>PRIVILEGES AND PERMISSIONS</h3>
+<pre>
+<textarea style="height: 195px; width: 825px;background-color: black; font-size: 18; color: green">
+PRIVILEGE REQUIREMENTS :
+Once the file naming convention and the headers are in place, you will need to assign privileges or permissions.
+This is done with a simple command in terminal. We'll use the example file test.sh :
+
+user@fedora:~$ sudo chmod +x test.sh
+
+sudo = uses the super user or root privileges to allow the change the permissions to the file.
+chmod = change or modify file permissions.
++x = add execute file permissions.
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+
+<h3>FEDORA</h3>
+<p>In the Fedora architecture, there are a few things you need to be aware of with the coding.</p>
+<p>Fedora terminal has not only changed its name to 'PTYXIS' from gnome-terminal, its whole coding</p>
+<p>format has changed. While you can install the older gnome-terminal or even xterm for coding</p>
+<p>I would still recommend learning the new format and language.</p>
+<p>For example, to write a code to open a new terminal and conduct update/upgrade/clean/ and reboot,</p>
+<p>the following code should be used :</p>
+<pre>
+<textarea style="height: 90px; width: 1195px;background-color: black; font-size: 18; color: green">
+#!/bin/bash
+
+#Open a new Fedora Terminal window and run full updates
+ptyxis --standalone --title="Updates Upgrade Clean and Reboot" -- bash -c "sudo dnf update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now"
+
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>DEBIAN</h3>
+<p>Debian still has the old xterm and langauge structures which would code this way :</p>
+<pre>
+<textarea style="height: 105px; width: 705px;background-color: black; font-size: 18; color: green">
+#!/bin/bash
+
+# Open a Debian terminal window and run full updates
+
+xterm -e sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && sudo reboot -h now
+
+
+
+</textarea>
+</pre>
+
+<!--
+<pre>
+<textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
+x = 1
+if x == 1:
+     # indented four spaces
+     print("x is 1.")
+</textarea>
+</pre>
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
+
+<!--
+<center>
+    <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
+</center>
+-->
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>
