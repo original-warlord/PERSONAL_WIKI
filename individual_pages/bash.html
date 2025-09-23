@@ -83,7 +83,7 @@ chmod = change or modify file permissions.
 #!/bin/bash
 
 #Open a new Fedora Terminal window and run full updates
-ptyxis --standalone --title="Updates Upgrade Clean and Reboot" -- bash -c "sudo dnf update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now"
+ptyxis --standalone --title="Updates Upgrade Clean and Reboot" -- bash -c "sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now"
 
 
 </textarea>
