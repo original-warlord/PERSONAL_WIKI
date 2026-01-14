@@ -78,8 +78,27 @@ chmod = change or modify file permissions.
 <p>I would still recommend learning the new format and language.</p>
 <p>For example, to write a code to open a new terminal and conduct update/upgrade/clean/ and reboot,</p>
 <p>the following code should be used :</p>
+<p>There are two ways to do this : One is to open a single window and run the command, the other</p>
+<p>is to open the initial window and an additional window.</p>
+<p>Why have both? Because you can see that information left in the other window; like for backups</p>
+<p>You can run backups in one window and have the updates run in another while you review the first.</p>
+<p>Here are both ways.</p>
+<p>Single window :</p>
 <pre>
-<textarea style="height: 90px; width: 1195px;background-color: black; font-size: 18; color: green">
+<textarea style="height: 95px; width: 780px;background-color: black; font-size: 18; color: green">
+#!/bin/bash
+
+#Open a new Fedora bash window and run full updates
+bash -c "sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now"
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>Dual Windows :</p>
+<pre>
+<textarea style="height: 100px; width: 1250px;background-color: black; font-size: 18; color: green">
 #!/bin/bash
 
 #Open a new Fedora Terminal window and run full updates
@@ -93,15 +112,28 @@ ptyxis --standalone --title="Updates Upgrade Clean and Reboot" -- bash -c "sudo 
 </pre>
 <h3>DEBIAN</h3>
 <p>Debian still has the old xterm and langauge structures which would code this way :</p>
+<p>Single Window :</p>
 <pre>
 <textarea style="height: 105px; width: 705px;background-color: black; font-size: 18; color: green">
 #!/bin/bash
 
-# Open a Debian terminal window and run full updates
+# Open a Debian Bash window and run full updates
+
+bash -c "sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && sudo reboot -h now"
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>Dual Window :</p>
+<pre>
+<textarea style="height: 105px; width: 705px;background-color: black; font-size: 18; color: green">
+#!/bin/bash
+
+# Open a Debian Terminal window and run full updates
 
 xterm -e sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && sudo reboot -h now
-
-
 
 </textarea>
 </pre>
