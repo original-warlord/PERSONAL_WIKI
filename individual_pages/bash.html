@@ -54,11 +54,15 @@ Followed by a space below then the beginning of the code in this line.
 
 <h3>PRIVILEGES AND PERMISSIONS</h3>
 <pre>
-<textarea style="height: 195px; width: 825px;background-color: black; font-size: 18; color: green">
+<textarea style="height: 260px; width: 845px;background-color: black; font-size: 18; color: green">
 PRIVILEGE REQUIREMENTS :
 Once the file naming convention and the headers are in place, you will need to assign privileges or permissions.
 This is done with a simple command in terminal. We'll use the example file test.sh :
 
+For open access access :
+user@fedora:~$ chmod +x test.sh
+
+For a SuperUser locked file :
 user@fedora:~$ sudo chmod +x test.sh
 
 sudo = uses the super user or root privileges to allow the change the permissions to the file.
@@ -85,10 +89,19 @@ chmod = change or modify file permissions.
 <p>Here are both ways.</p>
 <p>Single window :</p>
 <pre>
-<textarea style="height: 95px; width: 780px;background-color: black; font-size: 18; color: green">
+<textarea style="height: 260px; width: 810px;background-color: black; font-size: 18; color: green">
+Preferred coded way :
+#!/bin/env bash
+
+# Open a new Fedora bash window and run full updates
+sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
+
+
+***** Below this line is another way it can be coded *****
+
 #!/bin/bash
 
-#Open a new Fedora bash window and run full updates
+# Open a new Fedora bash window and run full updates
 bash -c "sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now"
 
 </textarea>
@@ -98,10 +111,19 @@ bash -c "sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -
 </pre>
 <p>Dual Windows :</p>
 <pre>
-<textarea style="height: 100px; width: 1250px;background-color: black; font-size: 18; color: green">
+<textarea style="height: 280px; width: 1270px;background-color: black; font-size: 18; color: green">
+Preferred coding :
+!#/bin/env bash
+
+# Open a new Fedora Terminal window and run full updates
+ptyxis --standalone --title="Updates, Upgrade, Clean and Reboot" -- bash -c "sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now"
+
+
+***** Below this line is an alternate way of coding it :
+
 #!/bin/bash
 
-#Open a new Fedora Terminal window and run full updates
+# Open a new Fedora Terminal window and run full updates
 ptyxis --standalone --title="Updates Upgrade Clean and Reboot" -- bash -c "sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now"
 
 
@@ -114,7 +136,16 @@ ptyxis --standalone --title="Updates Upgrade Clean and Reboot" -- bash -c "sudo 
 <p>Debian still has the old xterm and langauge structures which would code this way :</p>
 <p>Single Window :</p>
 <pre>
-<textarea style="height: 105px; width: 705px;background-color: black; font-size: 18; color: green">
+<textarea style="height: 280px; width: 780px;background-color: black; font-size: 18; color: green">
+Preferred coding method :
+!#/bin/env bash
+
+# Open a Debian Bash window and run full updates
+sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && sudo reboot -h now
+
+
+***** Below this line is an alternate method *****
+
 #!/bin/bash
 
 # Open a Debian Bash window and run full updates
@@ -128,7 +159,16 @@ bash -c "sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && sud
 </pre>
 <p>Dual Window :</p>
 <pre>
-<textarea style="height: 105px; width: 705px;background-color: black; font-size: 18; color: green">
+<textarea style="height: 280px; width: 800px;background-color: black; font-size: 18; color: green">
+Preferred coding method :
+!#/bin/env bash
+
+# Open a Debian Terminal window and run full updates
+xterm -e sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && sudo reboot -h now
+
+
+***** Below this line is an alternate coding method *****
+
 #!/bin/bash
 
 # Open a Debian Terminal window and run full updates
