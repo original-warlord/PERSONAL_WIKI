@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>GITHUB PAGES</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>GITHUB PAGES</h1>
+<h3>STATIC WEBPAGE HOSTING</h3>
+<p>The following are the Step by Step guide to connect your Squarespace Domain to Github Pages.</p>
+<p>I have attached the video below as a visual reference guide.</p>
+<h3>GITHUB</h3>
+<pre>
+<textarea style="height: 110px; width: 850px;background-color: black; font-size: 18; color: green">
+Go to Github and select the project you want to make a webpage and make it public or start a Github Pages Project.
+
+Go to the Settings section of the project and select Pages on the left side.
+
+Scroll down to the "Custom Domain" section and You'll see a spot for the custom domain to be input.
+</textarea>
+</pre>
+<h3>SQUARESPACE</h3>
+<pre>
+<textarea style="height: 85px; width: 560px;background-color: black; font-size: 18; color: green">
+Go to Squarespace then login.
+In the "Hamburger menu" on the upper right of the page, select "Domains".
+
+Select the customer domain you want and copy it.
+</textarea>
+</pre>
+
+<h3>GITHUB</h3>
+<pre>
+<textarea style="height: 225px; width: 775px;background-color: black; font-size: 18; color: green">
+Go back to the Github tab and then in the Custom Domain box type "www." then paste your custom Domain.
+Click the "Save" button and it will begin scanning for the DNS record.
+It will obviously fail, so you need to add them.
+Navigate to Github Pages/ Configure a custom domain/ Manage a custom domain and scroll down to the
+the "To create 'A' records, point your apex domain to the IP addresses..."
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+
+Copy the first "A" record IP address and go to squarespace.
+
+</textarea>
+</pre>
+<h3>SQUARESPACE</h3>
+<pre>
+<textarea style="height: 295px; width: 770px;background-color: black; font-size: 18; color: green">
+Once back at Squarespace, on the Left hand side select "DNS".
+Once in the DNS settings, if there are any other CNAME or 'A' records, delete them.
+Click "Add Record" and enter the following data for each section :
+HOST | TYPE | PRIORITY | DATA
+@      A       -         185.199.108.153
+
+Then click "Save" button.
+Repeat this process for the next 3 IP addresses.
+
+Next add the CNAME by clicking on "Add Record" and enter the following :
+HOST | TYPE | PRIORITY | DATA
+www   CNAME     -        yourGitHubUsername.github.io
+
+And click "Save" button.
+Don't actually write yourGitHubUsername, actually put in your personal Github Username for the project.
+You do need the .github.io after your username though.
+</textarea>
+</pre>
+<h3>GITHUB</h3>
+<pre>
+<textarea style="height: 180px; width: 790px;background-color: black; font-size: 18; color: green">
+Go back to the Github page.
+Click the "Check Domain" button again.
+Github will try to propogate the DNS settings, but it can take up to 5 Hours. Mine took 5 minutes, but
+the speed may vary.
+
+Once you get the green check mark "Successful", your URL near the top of the screen will link
+directly to your page.
+
+Congratulations! You're All Done!
+</textarea>
+</pre>
+
+<h3>VIDEO STEPS FOR SQUARESPACE</h3>
+<p>The below video is a step by step guide for a Squarespace domain, but it applies to most other domains.</p>
+<p>The link to the original creator "KnowledgeBase" on YouTube is below the video.</p>
+<pre>
+</pre>
+<center><video width="900" height="500" controls>
+    <source src="github_pages_video/How_to_video_Github_pages.mp4">
+    Your browser does not support this video tag.
+</video></center>
+<p>&nbsp<a href="https://www.youtube.com/watch?v=2z3AF6xhmR4" target="_blank" rel="noopener noreferrer" style="color: blue">KnowledgeBase Video</a></p>
+<!--
+Page opens in new window :
+<p>#)&nbsp<a href="individual_pages/template_pages/template.html" target="_blank" rel="noopener noreferrer" style="color: blue">TEMPLATE</a></p>
+-->
+<!--
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
+<!--
+<center>
+    <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
+</center>
+-->
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>
