@@ -43,7 +43,7 @@ HEADERS IN THE FILE :
 All GNU+Linux Bash files require the same headers to activate the file and run the scripted commands.
 The headers require a "she-bang" #! and the bash bin directories.
 The constructed header looks like this at the top left corner of the file :
-#!/bin/bash
+#!/usr/bin/env bash
 
 Followed by a space below then the beginning of the code in this line.
 </textarea>
@@ -91,7 +91,7 @@ chmod = change or modify file permissions.
 <pre>
 <textarea style="height: 260px; width: 810px;background-color: black; font-size: 18; color: green">
 Preferred coded way :
-#!/bin/env bash
+#!/usr/bin/env bash
 
 # Open a new Fedora bash window and run full updates
 sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
@@ -113,7 +113,7 @@ bash -c "sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -
 <pre>
 <textarea style="height: 280px; width: 1270px;background-color: black; font-size: 18; color: green">
 Preferred coding :
-!#/bin/env bash
+!#/usr/bin/env bash
 
 # Open a new Fedora Terminal window and run full updates
 ptyxis --standalone --title="Updates, Upgrade, Clean and Reboot" -- bash -c "sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now"
@@ -138,7 +138,7 @@ ptyxis --standalone --title="Updates Upgrade Clean and Reboot" -- bash -c "sudo 
 <pre>
 <textarea style="height: 280px; width: 780px;background-color: black; font-size: 18; color: green">
 Preferred coding method :
-!#/bin/env bash
+!#/usr/bin/env bash
 
 # Open a Debian Bash window and run full updates
 sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && sudo reboot -h now
@@ -161,7 +161,7 @@ bash -c "sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && sud
 <pre>
 <textarea style="height: 280px; width: 800px;background-color: black; font-size: 18; color: green">
 Preferred coding method :
-!#/bin/env bash
+!#/usr/bin/env bash
 
 # Open a Debian Terminal window and run full updates
 xterm -e sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && sudo reboot -h now
@@ -193,6 +193,35 @@ Just hit enter and if coded correctly it will trigger in both Fedora and Debian 
 </textarea>
 </pre>
 
+<h3>DUAL SYSTEM UPDATE BASH SCRIPT</h3>
+<p>A way to run an update for both Debian AND Fedora in the same script, use an "If,Then, Else" statement.</p>
+<p>In this example, we test the system if it has the Aptitude Package Manager "APT" installed.</p>
+<p>If "APT" is installed, it will run the Debian architecture update and if it isn't then it</p>
+<p>will run the update with then Dandified Yellowdog Updater Package Manager "DNF" which is</p>
+<p>what Fedora has pre-installed.</p>
+<p>The code looks like this : </p>
+<pre>
+<textarea style="height: 320px; width: 850px;background-color: black; font-size: 18; color: green">
+
+#!/usr/bin/env bash
+
+PACKAGE_NAME="apt"
+
+if dpkg -s "$PACKAGE_NAME" &>/dev/null; then
+
+# Open a new Debian Terminal window and run updates
+    echo "Package $PACKAGE_NAME found on system. Updating and upgrading system."
+    sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && sudo reboot -h now
+
+else
+# Open a new Fedora Terminal window and run updates
+    echo "Package $PACKAGE_NAME not found on system. Updating and upgrading system."
+    sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
+
+fi
+
+</textarea>
+</pre>
 <!--
 <pre>
 <textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
