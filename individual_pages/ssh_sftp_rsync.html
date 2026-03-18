@@ -44,7 +44,26 @@ This will open the GUI of the file system and you can just drag & drop.
 </pre>
 
 <h3>SSH COMMAND LINE</h3> 
-<p>SCP Secure Copy Protocol - DEPRECIATED AND NO LONGER AVAILABLE</p>
+<p>SCP Secure Copy Protocol - Still used and takes a little getting used to use.</p>
+<p>To use scp, you'll need to approach it from the direction that you're reaching the file.</p>
+<p>From the local machine to put a file on a remote host :</p>
+<pre>
+<textarea style="height: 40px; width: 590px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ scp filename user@ipadress:/home/user/destinationDirectory/
+
+</textarea>
+</pre>
+<pre>
+</pre>
+<p>From the remote machine to your local machine : </p>
+<pre>
+<textarea style="height: 40px; width: 590px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ scp user@ipadress:/home/user/FileName /home/user/LocalDirectory/
+
+</textarea>
+</pre>
+
+
 <p>SFTP SECURE FILE TRANSFER PROTOCOL - is super easy to use. Just remember that everything is from the</p>
 <p>perspective of the machine you're using.</p>
 <p>Connect to the receiving computer via ssh with the sftp command.</p>
