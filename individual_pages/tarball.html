@@ -18,7 +18,7 @@ pre {text-align: center;font-size: 18;color: green;}
 <h1>TARBALLS</h1>
 <h2>HOW TO TARBALL FILES</h2>
 <h3>TARBALLS</h3>
-<p>The follwoing is how to combine files into a tarball for compression and easy transmission :</p>
+<p>The following is how to combine files into a tarball for compression and easy transmission :</p>
 <pre>
 Open up a terminal and enter the following command to combine multiple files :
 <textarea style="height: 50px; width: 461px;background-color: black; font-size: 18; color: green">
@@ -81,7 +81,55 @@ user@fedora:~$ tar -zxvf nameoftarball.tar.gz
 </textarea>
 </pre>
 <p>This will contain the files into a folder, unless you don't care where the files output.</p>
+<pre>
+</pre>
+<h3>REMOVE A SINGLE FILE OR DIRECTORY FROM A TARBALL</h3>
+<p>Should you need to remove a file or directory contained in the tarball, use the following :</p>
+<pre>
+<textarea style="height: 125px; width: 465px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ tar -xf name_of_tarfile.tgz path/to/file_wanted.type_of_file
+for example :
+user@fedora:~$ tar -xf soundbites.tgz Soundbites/pain.mp3
+also it can look like :
+user@fedora:~$ tar -xf soundbites.tar.gz Soundbites/pain.mp3
+</textarea>
+</pre>
+<pre>
+</pre>
+<h3>INJECT A FILE OR DIRECTORY INTO A TARBALL</h3>
+<p>Should you need to add a new file or modified file into an existing tarball, use the following :</p>
+<p>First decompress the gzip'd tarball</p>
+<pre>
+<textarea style="height: 125px; width: 490px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gunzip filename.tgz
+or use
+user@fedora:~$ gzip -d filename.tar.gz
 
+Either option works for .tar.gz or the shortened .tgz file names
+The output will be a .tar file : filename.tar
+</textarea>
+</pre>
+<p>Next add the file to the tarball :</p>
+<pre>
+<textarea style="height: 70px; width: 495px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ tar -uvf filename.tar file_to_add.filetype
+for example :
+user@fedora:~$ tar -uvf soundbites.tar audio_clip.mp3
+</textarea>
+</pre>
+<p>Lastly, re-compress the tarball :</p>
+<pre>
+<textarea style="height: 125px; width: 630px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ gzip -9 filename.tar
+
+This will output a gzip'd file name like this : filename.tar.gz
+You will now have the option to leave it like that or shorthand it to a .tgz file :
+
+user@fedora:~$ mv filename.tar.gz filename.tgz
+</textarea>
+</pre>
+<pre>
+</pre>
 <h3>COMPLEX TARBALL COMMANDS</h3>
 <p>You can also do all of the above with this same procedure in a complex command. Such as; </p>
 <pre>
@@ -115,7 +163,8 @@ test.txt
 Test this testy test!
 </textarea>
 </pre>
-
+<pre>
+</pre>
 <h3>PROGRESS BAR</h3>
 <p>To add a progress bar, use the following command and remove the verbose option.</p>
 <pre>
