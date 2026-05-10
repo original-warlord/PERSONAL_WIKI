@@ -13,4 +13,6 @@ and use off-line without the need for viewing directly from github.
 
 That is pretty much it.
 
+NEVER AND UNDER NO INSTANCE DID I EVER USE ARTIFICIAL INTELLIGENCE OR MICROSOFT COPILOT IN ANY PROGRAMMING OR ANY GITHUB REPOSITORY.
+
 Original-Warlord
