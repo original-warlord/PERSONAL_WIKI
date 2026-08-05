@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>GIT AND GITHUB</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>GIT AND GITHUB</h1>
+
+<h3>CONNECT TOGETHERS</h3>
+<p>This is a breakdown in how to connect Git and GitHub to get the initial download and connect them together.</p>
+<p>To add git to github, follow these steps :</p>
+<pre>
+    <textarea style="height: 95px; width: 507px;background-color: black; font-size: 18; color: green">
+1. If already had git to a folder of the desired location :
+	1. open a terminal and move to the folder :
+		a. unset the connections :
+			git config --local --unset credential.helper
+    </textarea>
+</pre>
+
+<pre>
+    <textarea style="height: 313px; width: 688px;background-color: black; font-size: 18; color: green">
+2. Open github in the browser and log into your account :
+	1. Go to your user icon :
+	2. Go to user settings :
+	3. Go to Developer settings on the far left side of screen :
+	4. Go to the Personal Access Tokens :
+		1. select Tokens(classic)
+	5. Generate token :
+		1. Authorize only the following :	
+			repo - all in section
+			admin:org - both in section
+			admin:public_key - both in section
+			admin:repo_hook - both in section
+			admin:org_hook
+			user - all in section
+			admin:gpg_key - both in section
+		2. Leave everything else blank
+		3. Copy the generated token and save it somewhere. You'll need it later.
+    </textarea>
+</pre>
+
+<pre>
+    <textarea style="height: 302px; width: 818px;background-color: black; font-size: 18; color: green">
+3. Back in terminal, in your folder :
+	1. nano ~/.git-credentials
+		1. remove the github line if there.
+		2. enter the following line and save :
+			git config --global credential.helper store
+	2. Move out one folders to where your Github folder should contain the directory or folder.
+		1. Set your global settings with the following commands and put the data in quotes like below:
+			git config --global user.name "your-github-username"
+			git config --global user.email "your-github-email"
+	3. Clone your repo with the following command :
+		git clone https://github.com/Your-username/Your-repository
+
+	4. git status
+       git log
+       git add .
+       git commit .
+    </textarea>
+</pre>
+<pre>
+    <textarea style="height: 37px; width: 525px;background-color: black; font-size: 18; color: green">
+4. Open the folder in VS Codium when completed and add the new repo.
+    </textarea>
+</pre>    
+
+
+<p>The above allows you to pull into the directory for the whole folder if it was already on github.</p>
+
+<p>you want to push the files, you need to open terminal and do the following :</p>
+<pre>
+    <textarea style="height: 175px; width: 698px;background-color: black; font-size: 18; color: green">
+1. Move to folder that contains the files for the repo on github : say it is PERSONAL_WIKI.
+move into the folder then use the following commands :
+	1. git remote add upstream https://github.com/user-name/repo-name
+		1. enter your username
+		2. enter the token
+	2. git fetch upstream
+	3. git push main main
+		the -f will force the commits. 
+        git push -f main main 
+    </textarea>
+</pre>
+
+<h3>UPDATE THE PERSONAL ACCESS TOKEN</h3>
+<p>Updating the personal access token takes a few steps between Github and Git at the command line/ terminal line.</p>
+
+<p>Step 1 :</p>
+<p>First update the Github token : </p>
+<p>Go to your personal Github page => then to your icon for the dropdown menu :</p>
+<p>Go to 'Settings' => 'Account' => 'Developer Settings' => 'Personal Access Token' :</p>
+<p>Go to 'Tokens (classic)' => Click on the expiration date of the old token => 'Generate New Token' :</p>
+<p>A new token will populate with the option and instruction to copy then new toke. :</p>
+<p>Copy and paste the new token to a safe place.</p>
+<pre>
+
+</pre>
+<p>Step 2 :</p>
+<p>Next, you'll need to remove the personal access token from your git repository files.</p>
+<p>Open your terminal in the location of the main Github repository files location :</p>
+<p>Use the following command to remove the old token :</p>
+<pre>
+<textarea style="height: 35px; width: 299px;background-color: black; font-size: 18; color: green">
+user@fedora:~/ rm -rf ~/.git-credentials
+</textarea>
+</pre>
+<p>Once you do that, all you have to do is use any git command that interacts with github :</p>
+<p>'Git pull', 'git fetch', 'git push' and the system will require you to re-enter your</p>
+<p>username and password(personal access token). You'll need to complete this task at any computer you use.</p>
+
+<!--
+<pre>
+<textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
+x = 1
+if x == 1:
+     # indented four spaces
+     print("x is 1.")
+</textarea>
+</pre>
+-->
+
+<!--
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
+
+<!--
+<center>
+    <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
+</center>
+-->
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>
