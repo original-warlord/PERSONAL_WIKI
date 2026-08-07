@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>QEMU-KVM CHANGE SIZE</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>QEMU-KVM CHANGE THE SIZE OF A VIRTUAL MACHINE</h1>
+
+<h3>ADD EXTRA SPACE TO A VIRTUAL MACHINE</h3>
+<p>The steps to adding space to a QEMU-KVM Virtual Machine are relatively simple.</p>
+<p>First, shut down the virtual machine and the Virtual Machine Manager.</p>
+<p>Open a terminal and run the domblklist command to find where your qcow2 file is located.</p>
+<pre>
+<textarea style="height: 160px; width: 460px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo virsh domblklist domain-name
+
+it will output something like this :
+
+ Target   Source
+----------------------------------------------------------
+ vda      /var/lib/libvirt/images/domain-name.qcow2
+ sda      -
+</textarea>
+</pre>
+<pre>
+</pre>
+<p>Now we need to copy that .qcow2 whole file location.</p>
+<p>Paste that name into the following command.</p>
+<pre>
+<textarea style="height: 90px; width: 780px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo qemu-img resize /path/to/your/image_file.qcow2 +20G
+
+Replace the /path/to/your/image_file.qcow2 with the actual file location from the previous command.
+The +20G will increase the size 20 gigabytes. Change the 20G to whatever size larger than original size.
+
+</textarea>
+</pre>
+<pre>
+</pre>
+<h3>REDUCE THE SIZE OF A QEMU-KVM VIRTUAL MACHINE</h3>
+<p>The steps for reducing the size are identical to the adding size, the exception are a couple of flags to the command.</p>
+<p>Add the '--shrink' flag and '-' sign in front of the 20G or other preferred size.</p>
+<pre>
+<textarea style="height: 85px; width: 620px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo qemu-img resize --shrink /path/to/your/image_file.qcow2 -20G
+
+This will shrink the size of your virtual machine by 20 gigabytes.
+
+</textarea>
+</pre>
+<pre>
+</pre>
+<p>In either case if you get a fault with the qemu-img command, just apt/dnf install it.</p>
+
+<h3>ADJUST THE SIZE DISK INSIDE THE VM</h3>
+<p>Now that the virtual machine has either had the size added or shrunk, now you need to adjust the disk size inside the virtual machine.</p>
+<p>Go to your settings, select 'disks'.</p>
+<p>Inside the disks, if there is/are swap partitions between the main space and the free space, you'll need to click it then click the settings cog beneath it and select 'delete'.</p>
+<p>Once it is deleted, you can now click the main disk, click the cog, and select 'resize'. Just scroll it to the right to fill the free space.</p>
+
+<p>YOU'RE ALL SET!</p>
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+
+<!--
+<center>
+    <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
+</center>
+-->
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>
