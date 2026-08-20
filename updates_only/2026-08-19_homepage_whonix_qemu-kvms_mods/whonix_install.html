@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>WHONIX INSTALL QEMU/KVMS</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>INSTALL WHONIX QEMU/KVMS</h1>
+<pre>
+</pre>
+<p>Before you begin, this instructional presumes that you already have a Virtual Machine Manager and are set up for Virtual Machines.</p>
+<h3>WHONIX QEMU/KVM DOWNLOAD</h3>
+<p>The first thing you'll need to do is download the most current image which will be a tarball 'Whonix*.libvirt.xz' file.</p>
+<p><a href="https://www.whonix.org/download/libvirt/18.2.1.9/Whonix-LXQt-18.2.1.9.Intel_AMD64.qcow2.libvirt.xz">WHONIX QEMU/KVM DOWNLOAD</a></p>
+
+<p>Next you'll need to make sure you have the xz-utils installed on your system.</p>
+<pre>
+<textarea style="height: 90px; width: 365px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo dnf install xz-utils -y
+
+for Debian users
+user@debian:~$ sudo apt install xz-utils -y
+</textarea>
+</pre>
+
+<h3>INSTALLING WHONIX QEMU/KVMS</h3>
+<p>Next you need to change directories 'cd' to the Downloads folder where the 'Whonix*.libvirt.xz' file is located.</p>
+<pre>
+<textarea style="height: 30px; width: 235px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ cd Downloads
+
+</textarea>
+</pre>
+<h3>IMPORTANT!</h3>
+<p>The next steps need to be in order for them to function properly. DO NOT SKIP A STEP!</p>
+<pre>
+<textarea style="height: 30px; width: 400px;background-color: black; font-size: 18; color: green">
+user@fedora:~/Downloads$ tar -xvf Whonix*.libvirt.xz
+
+</textarea>
+</pre>
+<pre>
+<textarea style="height: 70px; width: 460px;background-color: black; font-size: 18; color: green">
+user@fedora:~Downloads$ more WHONIX_BINARY_LICENSE_AGREEMENT
+
+**** SCROLL DOWN TO THE BOTTOM OF PAGE ****
+</textarea>
+</pre>
+<pre>
+<textarea style="height: 85px; width: 785px;background-color: black; font-size: 18; color: green">
+user@fedora:~Downloads$ touch WHONIX_BINARY_LICENSE_AGREEMENT_accepted
+
+**** THIS IS AN IMPORTANT STEP. THIS CREATES AN ACKNOWLEDGEMENT FILE THAT ALLOWS FULL FUNCTIONALITY ****
+
+</textarea>
+</pre>
+<pre>
+<textarea style="height: 40px; width: 630px;background-color: black; font-size: 18; color: green">
+user@fedora:~Downloads$ sudo virsh -c qemu:///system net-define Whonix_external*.xml
+
+</textarea>
+</pre>
+<pre>
+<textarea style="height: 40px; width: 630px;background-color: black; font-size: 18; color: green">
+user@fedora:~Downloads$ sudo virsh -c qemu:///system net-define Whonix_internal*.xml
+
+</textarea>
+</pre>
+<pre>
+<textarea style="height: 40px; width: 630px;background-color: black; font-size: 18; color: green">
+user@fedora:~Downloads$ sudo virsh -c qemu:///system net-autostart Whonix-External
+
+</textarea>
+</pre>
+<pre>
+<textarea style="height: 40px; width: 630px;background-color: black; font-size: 18; color: green">
+user@fedora:~Downloads$ sudo virsh -c qemu:///system net-start Whonix-External
+
+</textarea>
+</pre>
+<pre>
+<textarea style="height: 40px; width: 630px;background-color: black; font-size: 18; color: green">
+user@fedora:~Downloads$ sudo virsh -c qemu:///system net-autostart Whonix-Internal
+
+</textarea>
+</pre>
+<pre>
+<textarea style="height: 40px; width: 630px;background-color: black; font-size: 18; color: green">
+user@fedora:~Downloads$ sudo virsh -c qemu:///system net-start Whonix-Internal
+
+</textarea>
+</pre>
+<pre>
+<textarea style="height: 40px; width: 630px;background-color: black; font-size: 18; color: green">
+user@fedora:~Downloads$ sudo virsh -c qemu:///system define Whonix-Gateway*.xml
+
+</textarea>
+</pre>
+<pre>
+<textarea style="height: 40px; width: 630px;background-color: black; font-size: 18; color: green">
+user@fedora:~Downloads$ sudo virsh -c qemu:///system define Whonix-Workstation*.xml
+
+</textarea>
+</pre>
+<pre>
+<textarea style="height: 40px; width: 795px;background-color: black; font-size: 18; color: green">
+user@fedora:~Downloads$ sudo mv Whonix-Gateway*.qcow2 /var/lib/libvirt/images/Whonix-Gateway.qcow2
+
+</textarea>
+</pre>
+<pre>
+<textarea style="height: 40px; width: 795px;background-color: black; font-size: 18; color: green">
+user@fedora:~Downloads$ sudo mv Whonix-Workstation*.qcow2 /var/lib/libvirt/images/Whonix-Workstation.qcow2
+
+</textarea>
+</pre>
+
+<h3>CONGRATS! YOU'RE SET UP!</h3>
+
+
+<!--
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
+<!--
+<center>
+    <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
+</center>
+-->
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>
