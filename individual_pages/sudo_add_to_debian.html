@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>SUDO FOR DEBIAN</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>SUDO - HOW DO I GET IT FOR MY USER ACCOUNT IN DEBIAN</h1>
+
+<h3>UPDATE CDROM ERROR</h3>
+<p>When installing Debian distributions for the first time, you'll run into a problem when updating.</p>
+<p>The error will read : apt update CD-ROM error.....</p>
+<p>First use the built in editor called 'nano' to edit the sources list.</p>
+<pre>
+<textarea style="height: 210px; width: 770px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ su -
+Password:
+
+root@fedora:~$ sudo nano /etc/apt/sources.list
+
+This will open the sources list and you need to comment out the first line to make it look like this :
+# deb cdrom:[Debian GNU/Linux ...] / bookworm main non-free-content
+
+Once you add the "#" hold ctrl+O (letter O and not the number 0). Hit enter to save the changes then
+hold ctrl+x to exit the nano editor.
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>ADD SUDO</h3>
+<p>Debian main user accounts don't have SUDO stock and you need to add it.</p>
+<p>Once you've exited nano, use root to add sudo with the following command :</p>
+<pre>
+<textarea style="height: 30px; width: 270px;background-color: black; font-size: 18; color: green">
+root@fedora:~$ apt install sudo -y
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>Next update the system.</p>
+<pre>
+<textarea style="height: 30px; width: 555px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ apt update && sudo apt upgrade -y && sudo apt autoremove -y
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>ADD USER TO SUDOERS GROUP</h3>
+<p>The last step is to add your user account to the sudoers group with this command :</p>
+<pre>
+<textarea style="height: 140px; width: 685px;background-color: black; font-size: 18; color: green">
+root@fedora:~$ usermod -aG sudo your-username
+
+or
+
+root@fedora:~$ adduser your-username sudo
+
+Both of these options are valid from the command line in Debian. The top one is recommended.
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>Lastly, reboot the system so all changes take effect.</p>
+<pre>
+<textarea style="height: 30px; width: 220px;background-color: black; font-size: 18; color: green">
+root@fedora:~$ reboot
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>TESTING SUDO</h3>
+<p>Upon reboot, run a quick test of the sudo with your user account.</p>
+<pre>
+<textarea style="height: 50px; width: 265px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo apt update
+[sudo] password for user:
+</textarea>
+</pre>
+<p>You should see an immediate update after you put in your account password. Now you can also install programs.</p>
+
+
+
+<!--
+<pre>
+<textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
+x = 1
+if x == 1:
+     # indented four spaces
+     print("x is 1.")
+</textarea>
+</pre>
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
+<!--
+<center>
+    <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
+</center>
+-->
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>
