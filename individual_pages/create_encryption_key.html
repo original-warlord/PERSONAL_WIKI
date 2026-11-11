@@ -23,7 +23,7 @@ pre {text-align: center;font-size: 18;color: green;}
 <p>Open terminal and follow the list of commands :</p>
 <pre>
 <textarea style="height: 222px; width: 618px;background-color: black; font-size: 18; color: green">
-user@fedora:~$ gpg - -gen-key
+user@fedora:~$ gpg --full-generate-key
 select: 1
 select: 1
 select size: 4096
@@ -63,17 +63,17 @@ Don’t give this out!)
 <p> Next in terminal type:</p>
 <pre>
 <textarea style="height: 272px; width: 761px;background-color: black; font-size: 18; color: green">
-user@fedora:~$ gpg - -output publickey.asc - -export -a D8FC66D2 (substitute this for whatever the key
+user@fedora:~$ gpg --output publickey.asc --export -a D8FC66D2 (substitute this for whatever the key
 name is)
 This will output the ascii file with the PGP Public file to your home folder
 next send your public key to ubuntu server
-user@fedora:~$ gpg - -send-keys - -keyserver.ubuntu.com D8FC66D2 (substitute this for whatever your
+user@fedora:~$ gpg --send-keys --keyserver.ubuntu.com D8FC66D2 (substitute this for whatever your
 key server name is)
 PRIVATE KEY
-user@fedora:~$ gpg - -edit-key D8FC66D2 (substitute this for whatever your key name is)
+user@fedora:~$ gpg --edit-key D8FC66D2 (substitute this for whatever your key name is)
 select: 5
 once it is trusted
-user@fedora:~$ gpg - -export-secret-keys -a D8FC66D2 (substitute this for whatever your key name is)
+user@fedora:~$ gpg --export-secret-keys -a D8FC66D2 (substitute this for whatever your key name is)
 > secret.asc
 you can rename the secret.asc to anything like warumaprivatekey.asc
 ONCE you have these, save them to a folder with the original block.
