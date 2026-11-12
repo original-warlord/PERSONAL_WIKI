@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>FEDORA INSTALL</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>FULL INSTALLATION OF FEDORA OS INSTEAD OF WINDOWS OS</h1>
+<h3>FULL INSTALL FROM A WINDOWS COMPUTER STEPS</h3>
+<pre>
+</pre>
+<h3>WINDOWS KEY FOR LATER INSTALL</h3>
+<p>The first thing you should do is pull and copy the Windows Key off the machine. You can use this key in<br>
+your Windows Virtual Machine after the install to have a Windows OS machine when you need one.</p>
+<pre>
+<textarea style="height: 45px; width: 320px;background-color: black; font-size: 18; color: green">
+The Windows key is in the following area :
+Settings => System => About => Activation
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>LIVE USB</H3>
+<p>First you need a USB drive with atleast 8 gigs of space.<br>
+Next format the USB drive by right clicking the drive letter and select "Format" and use FAT32.<br>
+
+Next download Unetbootin to install the OS to a USB : <a href="https://github.com/unetbootin/unetbootin/releases/download/702/unetbootin-windows-702.exe" style="color: blue">UnetBootin</a> <br>
+
+Next download the Fedora Workstation download link : <a href="https://fedoraproject.org/workstation/download" style="color: blue">Fedora Workstation</a> <br>
+
+Next use the Unetbootin program to create a live boot USB of Fedora Workstation.</p>
+<pre>
+
+</pre>
+<h3>PREPARE COMPUTER FOR USB BOOT</h3>
+<p>Disable the Secure Boot option in the BIOS settings ( Google will have the needed keys to press for your type of Desktop or Laptop )<br>
+Enable Boot from USB in the Boot options settings ( Google will have the needed keys to press for your type of Desktop or Laptop )</p>
+<pre>
+
+</pre>
+<h3>BOOT FROM USB</h3>
+<p>Boot from USB and install Fedora Workstation.<br>
+Once installation is complete go through the setup then to the Software center for updates and upgrades<br>
+Next open a terminal and use the following command for Fedora 45 and Up which uses DNF5:</p>
+<pre>
+<textarea style="height: 25px; width: 810px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo dnf -y && sudo reboot -h now
+</textarea>
+</pre>
+<pre>
+</pre>
+<p>Use the following command for Fedora 44 and below which use traditional DNF :</p>
+<pre>
+<textarea style="height: 25px; width: 810px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
+</textarea>
+</pre>
+<pre>
+</pre>
+<p>After reboot use the following command for applications installs :</p>
+<pre>
+<textarea style="height: 75px; width: 1110px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo dnf install gnucash vlc wireshark chromium audacity kden pavucontrol bluefish kleopatra emacs kate sox terminator bmon htop gparted gimp nmap ufw qemu-kvm virt-manager wget libvirt-clients libvirt-daemon-system bridge-utils libguestfs-tools genisoimage virtinst libosinfo-bin -y && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
+</textarea>
+</pre>
+<pre>
+</pre>
+<p>After reboot use the Application center to install any applications that fail to install. <br>
+Below is a list of preferred applications :</p>
+<pre>
+<textarea style="height: 420px; width: 330px;background-color: black; font-size: 18; color: green">
+Gnucash
+VLC
+Wireshark
+Chromium
+Brave Browser
+Audacity
+Kden video editor
+Pavucontrol
+Bluefish
+Kleopatra
+Emacs
+KATE - KDE Advanced Text Editor
+sox music player
+Terminator
+bmon
+Htop
+Gparted
+GIMP
+nmap
+ufw
+QEMU-KVM
+Virt-Manager
+Wget
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>DOWNLOAD COPY OF THE PERSONAL_WIKI</h3>
+<p>Next download the Personal Wiki with the following link : <a href="https://drive.google.com/drive/folders/1KqoVLiCxCREzTJULhuXgtHQEnP4IogBq" style="color: blue">PERSONAL_WIKI</a><br>
+Use of the Personal Wiki from here walks through the majority of things needed to run a computer from Fedora GNU+Linux OS.</p>
+<!--
+<h3>SECTION HEADER</h3>
+<p>Testing the section header paragraph.</p>
+<pre>
+<textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
+x = 1
+if x == 1:
+     # indented four spaces
+     print("x is 1.")
+</textarea>
+</pre>
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
+<!--
+<center>
+    <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
+</center>
+-->
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>

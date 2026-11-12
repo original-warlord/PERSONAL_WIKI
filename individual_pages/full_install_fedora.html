@@ -52,7 +52,15 @@ Enable Boot from USB in the Boot options settings ( Google will have the needed 
 <h3>BOOT FROM USB</h3>
 <p>Boot from USB and install Fedora Workstation.<br>
 Once installation is complete go through the setup then to the Software center for updates and upgrades<br>
-Next open a terminal and use the following command :</p>
+Next open a terminal and use the following command for Fedora 45 and Up which uses DNF5:</p>
+<pre>
+<textarea style="height: 25px; width: 810px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo dnf -y && sudo reboot -h now
+</textarea>
+</pre>
+<pre>
+</pre>
+<p>Use the following command for Fedora 44 and below which use traditional DNF :</p>
 <pre>
 <textarea style="height: 25px; width: 810px;background-color: black; font-size: 18; color: green">
 user@fedora:~$ sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
