@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>CREATE BOOTABLE USB GNU+LINUX</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>CREATE A BOOTABLE USB FROM A GNU+LINUX PLATFORM</h1>
+
+<h3>FEDORA 45 AS BASE OPERATING SYSTEM</h3>
+<p>If you use Fedora 45 as a base system, you can just use the <a href="./MediaWriter-main.zip" style="color: blue">Fedora USB Installer</a> that comes with the Fedora 45 Operating System to create a bootable usb.</p>
+<p>The other option is using the 'dd' command from the terminal.</p>
+<p>First, you need to use the 'LSBLK' command to find the mount point of the USB drive you want to use.</p>
+<p>Use the 'lsblk' command prior to plugging in the USB that you want to use. Plug in the USB and run the command again to find the drive. For example : </p>
+<pre>
+<textarea style="height: 815px; width: 660px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ lsblk
+NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+loop0         7:0    0    74M  1 loop /var/lib/snapd/snap/core22/2437
+loop1         7:1    0    74M  1 loop /var/lib/snapd/snap/core22/2955
+loop2         7:2    0  66.8M  1 loop /var/lib/snapd/snap/core24/1643
+loop3         7:3    0  66.8M  1 loop /var/lib/snapd/snap/core24/2124
+loop4         7:4    0 117.1M  1 loop /var/lib/snapd/snap/lxd/40958
+loop5         7:5    0   118M  1 loop /var/lib/snapd/snap/lxd/41296
+loop6         7:6    0  32.5M  1 loop /var/lib/snapd/snap/snapd/28332
+loop7         7:7    0  44.7M  1 loop /var/lib/snapd/snap/snapd/28254
+sda           8:0    0   1.8T  0 disk
+└─sda1        8:1    0   1.8T  0 part /run/media/user/Backups
+zram0       251:0    0     8G  0 disk [SWAP]
+nvme0n1     259:0    0   1.8T  0 disk
+├─nvme0n1p1 259:1    0     1G  0 part /boot
+└─nvme0n1p2 259:2    0   1.8T  0 part /home
+                                      /
+nvme1n1     259:3    0 931.5G  0 disk
+├─nvme1n1p1 259:4    0   100M  0 part /boot/efi
+├─nvme1n1p2 259:5    0    16M  0 part
+├─nvme1n1p3 259:6    0 930.6G  0 part
+└─nvme1n1p4 259:7    0   800M  0 part
+
+user@fedora:~$ lsblk
+NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+loop0         7:0    0    74M  1 loop /var/lib/snapd/snap/core22/2437
+loop1         7:1    0    74M  1 loop /var/lib/snapd/snap/core22/2955
+loop2         7:2    0  66.8M  1 loop /var/lib/snapd/snap/core24/1643
+loop3         7:3    0  66.8M  1 loop /var/lib/snapd/snap/core24/2124
+loop4         7:4    0 117.1M  1 loop /var/lib/snapd/snap/lxd/40958
+loop5         7:5    0   118M  1 loop /var/lib/snapd/snap/lxd/41296
+loop6         7:6    0  32.5M  1 loop /var/lib/snapd/snap/snapd/28332
+loop7         7:7    0  44.7M  1 loop /var/lib/snapd/snap/snapd/28254
+sda           8:0    0   1.8T  0 disk
+└─sda1        8:1    0   1.8T  0 part /run/media/user/Backups
+sdb           8:16   1  57.8G  0 disk
+└─sdb1        8:17   1  57.8G  0 part /run/media/user/64G PNY
+zram0       251:0    0     8G  0 disk [SWAP]
+nvme0n1     259:0    0   1.8T  0 disk
+├─nvme0n1p1 259:1    0     1G  0 part /boot
+└─nvme0n1p2 259:2    0   1.8T  0 part /home
+                                      /
+nvme1n1     259:3    0 931.5G  0 disk
+├─nvme1n1p1 259:4    0   100M  0 part /boot/efi
+├─nvme1n1p2 259:5    0    16M  0 part
+├─nvme1n1p3 259:6    0 930.6G  0 part
+└─nvme1n1p4 259:7    0   800M  0 part
+
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>You'll notice that in the second run of the USB plug in, there was the sdb and sdb1 57.8G drive attach to the /run/media/user/ mount point for a 64G PNY USB drive. This would be the /dev/sdb and /dev/sdb1 drive locations. You can also use the built in 'DISKS' utility and plug in the USB then hit 'refresh' to see the drive path.</p>
+<pre>
+
+</pre>
+<p>Now that you've determined the drive path, you can use the following 'dd' commands that work for the particular OS, just replace the 'sdX' in the 'of=/dev/sdX' with the actual drive location of the USB plugged into your computer.</p>
+<p>Next 'cd' to the directory that contains the '.iso' of the OS that you want to use for the bootable USB.</p>
+<p>The 'dd' commands for creating a bootable USB for the following Operating Systems</p>
+<pre>
+
+</pre>
+<h3>FEDORA 45 WORKSTATION</h3>
+<pre>
+<textarea style="height: 35px; width: 755px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo dd if=/path/to/Fedora-45.iso of=/dev/sdX bs=4M status=progress conv=fsync && sync
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>DEBIAN 13 - CODENAME "TRIXIE"</h3>
+<pre>
+<textarea style="height: 35px; width: 825px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo dd if=/path/to/debian-13.x.x-amd64-netinst.iso of=/dev/sdX bs=4M status=progress conv=fsync
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>KALI 2026.3</h3>
+<pre>
+<textarea style="height: 35px; width: 830px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo dd if=/path/to/kali-linux-2026.3-live-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>QUBES OS 4.3.2</h3>
+<pre>
+<textarea style="height: 35px; width: 715px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo dd if=Qubes-R4.3.2-x86_64.iso of=/dev/sdY status=progress bs=1M conv=fsync
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>If you want to create another OS, you'll have to look up the 'dd' command for that OS.</p>
+
+<h3>BOOT FROM USB</h3>
+<p>Once you have a bootable USB, you'll need to boot your system from USB. Most modern Laptops and Desktops run Microsoft Windows and require 'SECURE BOOT' to run. This has to be disabled prior to running a computer from a USB.</p>
+<p>When you initially boot up your computer, you'll have to boot into the BIOS first.</p>
+<pre>
+<textarea style="height: 150px; width: 1030px;background-color: black; font-size: 18; color: green">
+Immediately press and repeatedly tap your computer or motherboard's designated BIOS key as soon as the manufacturer logo appears on the screen (often within the first few seconds).• Common keys by brand/type:
+	• Acer, ASUS, Lenovo: F2 or Delete
+	• Dell: F2 or F12 (for boot menu)
+	• HP: F10 or Escape
+	• MSI: Delete
+	• General/Custom builds: Delete, F1, F2, F11, or F12
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>From there you'll need to navigate to a couple of locations and change a few settings. You'll need to turn 'Secure Boot' off, Turn on 'Virtualization', and Turn on 'Boot from USB'.</p>
+<pre>
+
+</pre>
+<p>Once you have changed those settings, you can boot from the USB, but you'll need restart the computer after saving the settings. As the computer restarts, at the manufacturer logo, hit the boot menu key.</p>
+<pre>
+<textarea style="height: 210px; width: 410px;background-color: black; font-size: 18; color: green">
+• Acer: F12 or Esc (may need to be enabled in BIOS)
+• ASUS: Esc or F8
+• ASRock: F11
+• Dell: F12
+• HP: Esc (then press F9 for the boot menu)
+• Lenovo: F12 or F8 / F10 (or the Novo button)
+• MSI: F11
+• Gigabyte: F12 or Fn + F2
+• Sony VAIO: F11 or the Assist button
+• Toshiba: F12
+• Apple (Intel/T2 Macs): Option key at startup
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>Once you're at the boot menu, select the USB that matches your new Operating System.</p>
+<p>CONGRATS! You're now in your new OS's live system.</p>
+
+
+<!--
+<pre>
+<textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
+user@fedora:~$
+</textarea>
+</pre>
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
+<!--
+<center>
+    <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
+</center>
+-->
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>
