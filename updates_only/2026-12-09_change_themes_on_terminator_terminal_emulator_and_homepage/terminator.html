@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>TERMINATOR</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>TERMINATOR TERMINAL EMULATOR</h1>
+<h3>ADD THEMES PLUGIN</h3>
+<p>If you want to add different layouts and themes to the Terminator Terminal Emulator, which I will just refer to as 'Terminator' going forward, the steps are below and very easy to follow.</p>
+<p>First add the python requests for the base.</p>
+<pre>
+<textarea style="height: 160px; width: 385px;background-color: black; font-size: 18; color: green">
+Debian/Ubuntu/Devua :
+user@debian:~$ sudo apt install python3-requests
+
+Fedora :
+user@fedora:~$ sudo dnf install python3-requests
+
+Arch :
+user@arch:~$ sudo pacman -S python-requests
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>Create Plugin Directory and Download plugins</h3>
+<p>Next create the plugin directory and download the plugins with the following commands.</p>
+<pre>
+<textarea style="height: 70px; width: 740px;background-color: black; font-size: 18; color: green">
+user@distro:~$ mkdir -p ~/.config/terminator/plugins
+user@distro:~$ wget https://git.io/v5Zww -O ~/.config/terminator/plugins/terminator-themes.py
+
+</textarea>
+</pre>
+<p>Restart Terminator once completed.</p>
+<pre>
+
+</pre>
+<h3>ENABLE PLUGINS</h3>
+<pre>
+<textarea style="height: 70px; width: 480px;background-color: black; font-size: 18; color: green">
+    * Right-click inside Terminator and select 'Preferences'.
+    * Go to the Plugins tab and check the 'Terminator Themes'.
+    * Close 'Preferences' and restart Terminator one more time.
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>SELECT AND APPLY THEME</h3>
+<p>Find and install a theme by following these steps.</p>
+<pre>
+<textarea style="height: 70px; width: 435px;background-color: black; font-size: 18; color: green">
+    * Right-click inside Terminator
+    * Select 'Themes' from the menu that opens
+    * Left-click the 'Install' button to install that theme.
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>Select the theme you want to use and apply it to all open windows in current windows.</p>
+<p>If you shutdown Terminator, these steps won't hold and will need to be reset each time unless it is set as default.</p>
+<pre>
+<textarea style="height: 105px; width: 490px;background-color: black; font-size: 18; color: green">
+    * Right-click inside Terminator
+    * Select the 'Profile' tab
+    * Select the preferred profile theme you want to use
+    * Select the 'Global' tab
+    * Check mark the 'Re-use profile for new terminals' option
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>SET PROFILE AS 'DEFAULT' VIA COMMAND LINE</h3>
+<p>Once a theme is installed, Terminator defaults to its stock[[default]] layout for new windows. To make the new theme the permanent default configuration, use these steps.</p>
+<pre>
+<textarea style="height: 160px; width: 655px;background-color: black; font-size: 18; color: green">
+    * Open ~/.config/terminator/config
+    * Rename the [[default]] profile to something else like [[backup-default]]
+    * Copy your preferred profile settings and paste them above the '[[backup-default]]'
+    * Rename the pasted profile to [[default]]
+    * Save the changes and exit your editor
+    * Right-click in Terminator and select 'Preferences'
+    * Check Mark the 'Re-use profiles for new terminals' in the 'Global' tab then close
+    * Split Terminator to check that the profile is merged to the new terminal
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>That's it, you should be all set.</p>
+<p>Use this code with caution, You can review the full code at EliverLara/terminator-themes Github repository. This repository is the largest collection of installable color schemes for Terminator.</p>
+<pre>
+
+</pre>
+<h3>CRASHING ERROR AFTER THEMES INSTALL</h3>
+<p>Occassionally, after installing themes, the config file becomes corrupted and or changes a setting for the focus setting. I found it takes both being reset to stop this crashing. Here are the steps for both.</p>
+<pre>
+<textarea style="height: 325px; width: 845px;background-color: black; font-size: 18; color: green">
+Config error :
+First move the primary config file to a new name and restart Terminator
+user@distro:~$ mv ~/.config/terminator ~/.config/terminator.bak
+
+After restart it will load a new config file, see if it crashes by attempting to move the window around. If it still crashes, move the config file from .bak to its original and restart Terminator.
+
+Next check the 'Hide on lose focus' settings in both the 'Preferences' and in the 'config' file.
+    * Open Terminator and right-click then select 'Preferences'
+    * In the 'Global' tab look for 'Hide on lose focus' and uncheck mark it
+    * Close the preferences screen and restart Terminator
+    * Once Terminator restarts, move the window around to see if it crashes, if it does restart it
+    * On restart use the following command to open the config with your preferred editor
+         user@distro:~$ vim ~/.config/terminator/config
+    * Under the [[global_config]] section, look for 'Hide_on_lose_focus = True'
+         * Change True to False
+         * Under the [[profiles]] subsection, make sure there aren't duplicates like two [[1984 Dark]] profiles.
+    * Save your changes and exit then restart Terminator
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>These should resolve 99% of crashing issues. If this doesn't work then remove and purge the program and start again.</p>
+
+<!--
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
+<!--
+<center>
+    <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
+</center>
+-->
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>
