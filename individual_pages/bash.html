@@ -23,13 +23,13 @@ pre {text-align: center;font-size: 18;color: green;}
 
 <h3>OVERALL - CORE FUNCTION REQUIREMENTS</h3>
 <p>In the core function requirements across both architectures, there are similarities.</p>
-<p>For example are the headers, file naming requirements, and privileges requirements.</p>
+<p>For example are the headers, file naming, and privileges requirements.</p>
 
 <h3>FILE NAMING CONVENTIONS</h3>
 <pre>
 <textarea style="height: 65px; width: 385px;background-color: black; font-size: 18; color: green">
 FILE NAMING CONVENTIONS :
-Bash files require the '.sh' file naming convention.
+Bash files suggests the '.sh' file naming convention for cross platform usage.
 For example : test.sh or abc.sh
 </textarea>
 </pre>
@@ -93,8 +93,8 @@ chmod = change or modify file permissions.
 Preferred coded way :
 #!/usr/bin/env bash
 
-# Open a new Fedora bash window and run full updates
-sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
+# Open a new Fedora 45 bash window and run full updates
+sudo dnf update -y && sudo reboot -h now
 
 
 ***** Below this line is another way it can be coded *****
@@ -102,7 +102,7 @@ sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo
 #!/bin/bash
 
 # Open a new Fedora bash window and run full updates
-bash -c "sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now"
+bash -c "sudo dnf update -y && sudo reboot -h now"
 
 </textarea>
 </pre>
@@ -116,7 +116,7 @@ Preferred coding :
 !#/usr/bin/env bash
 
 # Open a new Fedora Terminal window and run full updates
-ptyxis --standalone --title="Updates, Upgrade, Clean and Reboot" -- bash -c "sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now"
+ptyxis --standalone --title="Updates, Upgrade, Clean and Reboot" -- bash -c "sudo dnf update -y && sudo reboot -h now"
 
 
 ***** Below this line is an alternate way of coding it :
@@ -124,7 +124,7 @@ ptyxis --standalone --title="Updates, Upgrade, Clean and Reboot" -- bash -c "sud
 #!/bin/bash
 
 # Open a new Fedora Terminal window and run full updates
-ptyxis --standalone --title="Updates Upgrade Clean and Reboot" -- bash -c "sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now"
+ptyxis --standalone --title="Updates Upgrade Clean and Reboot" -- bash -c "sudo dnf update -y && sudo reboot -h now"
 
 
 </textarea>
@@ -216,7 +216,7 @@ if dpkg -s "$PACKAGE_NAME" &>/dev/null; then
 else
 # Open a new Fedora Terminal window and run updates
     echo "Package $PACKAGE_NAME not found on system. Updating and upgrading system."
-    sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
+    sudo dnf update -y && sudo reboot -h now
 
 fi
 

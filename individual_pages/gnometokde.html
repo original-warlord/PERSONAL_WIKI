@@ -17,7 +17,7 @@ pre {text-align: center;font-size: 18;color: green;}
 
 <h1>GNOME TO KDE DESKTOP</h1>
 <h3>ADD THE KDE DESKTOP</h3>
-<p>In Fedora 42, adding the KDE desktop is simple and straight forward.</p>
+<p>In Fedora 45, adding the KDE desktop is simple and straight forward.</p>
 <p>First step is adding the software, you can use the following commands :</p>
 <pre>
 <textarea style="height: 106px; width: 711px;background-color: black; font-size: 18; color: green">
@@ -25,7 +25,7 @@ sudo dnf group install kde-desktop-environment
 
 Then once the install completes :
 
-sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
+sudo dnf update -y && sudo reboot -h now
 </textarea>
 </pre>
 <pre>
@@ -44,7 +44,7 @@ sudo systemctl enable --force sddm.service
 
 Once it completes, use the following :
 
-sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
+sudo dnf update -y && sudo reboot -h now
 
 </textarea>
 </pre>
@@ -57,7 +57,7 @@ sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo
 <p>If you need to fall back to the old X11 Window System, use the following command :</p>
 <pre>
 <textarea style="height: 35px; width: 1028px; background-color: black; font-size: 18; color: green">
-sudo dnf install update && sudo dnf upgrade -y && sudo dnf install plasma-workspace-x11 -y && sudo dnf autoremove -y && sudo reboot -h now
+sudo dnf update -y && sudo dnf install plasma-workspace-x11 -y && sudo dnf autoremove -y && sudo reboot -h now
 
 </textarea>
 </pre>
@@ -69,10 +69,10 @@ sudo dnf install update && sudo dnf upgrade -y && sudo dnf install plasma-worksp
 sudo dnf group remove kde-desktop-environment -y
 </textarea>
 </pre>
-<p>Now you'll have to update and upgrade :</p>
+<p>Now you'll have to update :</p>
 <pre>
 <textarea style="height: 35px; width: 695px; background-color: black; font-size: 18; color: green">
-sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
+sudo dnf update -y && sudo reboot -h now
 
 </textarea>
 </pre>
@@ -93,10 +93,10 @@ gsettings reset org.gnome.desktop.interface icon-theme
 
 </pre>
 
-<p>Now just update and upgrade then reboot to reset everything :</p>
+<p>Now just update then reboot to reset everything :</p>
 <pre>
 <textarea style="height: 35px; width: 695px; background-color: black; font-size: 18; color: green">
-sudo dnf install update && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
+sudo dnf update -y && sudo reboot -h now
 
 </textarea>
 </pre>

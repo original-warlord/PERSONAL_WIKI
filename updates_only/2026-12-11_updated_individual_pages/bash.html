@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>BASH</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>BASH AUTOMATED SCRIPTS</h1>
+<h3>WHAT ARE BASH SCRIPTS</h3>
+<p>Bash scripts or ".sh" files are applications that run multiple tasks when scripted for the Operating</p>
+<p>System. Fedora, Debian, Windows ".bat", and Macintosh all have different requirements to run their scripts.</p>
+<p>In this tutorial, we are covering GNU+Linux versions in the Fedora and Debian operating systems architecture.</p>
+
+<h3>OVERALL - CORE FUNCTION REQUIREMENTS</h3>
+<p>In the core function requirements across both architectures, there are similarities.</p>
+<p>For example are the headers, file naming, and privileges requirements.</p>
+
+<h3>FILE NAMING CONVENTIONS</h3>
+<pre>
+<textarea style="height: 65px; width: 385px;background-color: black; font-size: 18; color: green">
+FILE NAMING CONVENTIONS :
+Bash files suggests the '.sh' file naming convention for cross platform usage.
+For example : test.sh or abc.sh
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>HEADERS</h3>
+<pre>
+<textarea style="height: 145px; width: 755px;background-color: black; font-size: 18; color: green">
+HEADERS IN THE FILE :
+All GNU+Linux Bash files require the same headers to activate the file and run the scripted commands.
+The headers require a "she-bang" #! and the bash bin directories.
+The constructed header looks like this at the top left corner of the file :
+#!/usr/bin/env bash
+
+Followed by a space below then the beginning of the code in this line.
+</textarea>
+</pre>
+<pre>
+
+</pre>
+
+<h3>PRIVILEGES AND PERMISSIONS</h3>
+<pre>
+<textarea style="height: 260px; width: 845px;background-color: black; font-size: 18; color: green">
+PRIVILEGE REQUIREMENTS :
+Once the file naming convention and the headers are in place, you will need to assign privileges or permissions.
+This is done with a simple command in terminal. We'll use the example file test.sh :
+
+For open access access :
+user@fedora:~$ chmod +x test.sh
+
+For a SuperUser locked file :
+user@fedora:~$ sudo chmod +x test.sh
+
+sudo = uses the super user or root privileges to allow the change the permissions to the file.
+chmod = change or modify file permissions.
++x = add execute file permissions.
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+
+<h3>FEDORA</h3>
+<p>In the Fedora architecture, there are a few things you need to be aware of with the coding.</p>
+<p>Fedora terminal has not only changed its name to 'PTYXIS' from gnome-terminal, its whole coding</p>
+<p>format has changed. While you can install the older gnome-terminal or even xterm for coding</p>
+<p>I would still recommend learning the new format and language.</p>
+<p>For example, to write a code to open a new terminal and conduct update/upgrade/clean/ and reboot,</p>
+<p>the following code should be used :</p>
+<p>There are two ways to do this : One is to open a single window and run the command, the other</p>
+<p>is to open the initial window and an additional window.</p>
+<p>Why have both? Because you can see that information left in the other window; like for backups</p>
+<p>You can run backups in one window and have the updates run in another while you review the first.</p>
+<p>Here are both ways.</p>
+<p>Single window :</p>
+<pre>
+<textarea style="height: 260px; width: 810px;background-color: black; font-size: 18; color: green">
+Preferred coded way :
+#!/usr/bin/env bash
+
+# Open a new Fedora 45 bash window and run full updates
+sudo dnf update -y && sudo reboot -h now
+
+
+***** Below this line is another way it can be coded *****
+
+#!/bin/bash
+
+# Open a new Fedora bash window and run full updates
+bash -c "sudo dnf update -y && sudo reboot -h now"
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>Dual Windows :</p>
+<pre>
+<textarea style="height: 280px; width: 1270px;background-color: black; font-size: 18; color: green">
+Preferred coding :
+!#/usr/bin/env bash
+
+# Open a new Fedora Terminal window and run full updates
+ptyxis --standalone --title="Updates, Upgrade, Clean and Reboot" -- bash -c "sudo dnf update -y && sudo reboot -h now"
+
+
+***** Below this line is an alternate way of coding it :
+
+#!/bin/bash
+
+# Open a new Fedora Terminal window and run full updates
+ptyxis --standalone --title="Updates Upgrade Clean and Reboot" -- bash -c "sudo dnf update -y && sudo reboot -h now"
+
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>DEBIAN</h3>
+<p>Debian still has the old xterm and langauge structures which would code this way :</p>
+<p>Single Window :</p>
+<pre>
+<textarea style="height: 280px; width: 780px;background-color: black; font-size: 18; color: green">
+Preferred coding method :
+!#/usr/bin/env bash
+
+# Open a Debian Bash window and run full updates
+sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && sudo reboot -h now
+
+
+***** Below this line is an alternate method *****
+
+#!/bin/bash
+
+# Open a Debian Bash window and run full updates
+
+bash -c "sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && sudo reboot -h now"
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>Dual Window :</p>
+<pre>
+<textarea style="height: 280px; width: 800px;background-color: black; font-size: 18; color: green">
+Preferred coding method :
+!#/usr/bin/env bash
+
+# Open a Debian Terminal window and run full updates
+xterm -e sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && sudo reboot -h now
+
+
+***** Below this line is an alternate coding method *****
+
+#!/bin/bash
+
+# Open a Debian Terminal window and run full updates
+
+xterm -e sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && sudo reboot -h now
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>TRIGGER THE .SH FILE BASH SCRIPT</h3>
+<p>The last thing you need to do to individually activate a Bash script is to use the "./" command in terminal.</p>
+<p>For example with the test.sh file :</p>
+<pre>
+<textarea style="height: 115px; width: 700px;background-color: black; font-size: 18; color: green">
+First cd to the directory that contains the file.
+
+user@fedora:~$./test.sh
+
+Just hit enter and if coded correctly it will trigger in both Fedora and Debian architectures.
+</textarea>
+</pre>
+
+<h3>DUAL SYSTEM UPDATE BASH SCRIPT</h3>
+<p>A way to run an update for both Debian AND Fedora in the same script, use an "If,Then, Else" statement.</p>
+<p>In this example, we test the system if it has the Aptitude Package Manager "APT" installed.</p>
+<p>If "APT" is installed, it will run the Debian architecture update and if it isn't then it</p>
+<p>will run the update with then Dandified Yellowdog Updater Package Manager "DNF" which is</p>
+<p>what Fedora has pre-installed.</p>
+<p>The code looks like this : </p>
+<pre>
+<textarea style="height: 320px; width: 850px;background-color: black; font-size: 18; color: green">
+
+#!/usr/bin/env bash
+
+PACKAGE_NAME="apt"
+
+if dpkg -s "$PACKAGE_NAME" &>/dev/null; then
+
+# Open a new Debian Terminal window and run updates
+    echo "Package $PACKAGE_NAME found on system. Updating and upgrading system."
+    sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && sudo reboot -h now
+
+else
+# Open a new Fedora Terminal window and run updates
+    echo "Package $PACKAGE_NAME not found on system. Updating and upgrading system."
+    sudo dnf update -y && sudo reboot -h now
+
+fi
+
+</textarea>
+</pre>
+<!--
+<pre>
+<textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
+x = 1
+if x == 1:
+     # indented four spaces
+     print("x is 1.")
+</textarea>
+</pre>
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
+
+<!--
+<center>
+    <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
+</center>
+-->
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>

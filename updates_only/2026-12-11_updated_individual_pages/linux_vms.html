@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>GNU+LINUX VMS</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>GNU+LINUX VIRTUAL MACHINES</h1>
+<h3>QEMU-KVM AND VIRTUAL MANAGER</h3>
+<p>As Debian comes standard with QEMU-KVM and Virt-Manager and the necessary packages formulated for install in the Package Manager,</p>
+<p>We will be looking at the instructions to install in Fedora42.</p>
+<p>The package lists necessary is as follows :</p>
+<pre>
+<textarea style="height: 91px; width: 1167px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo dnf install update 
+user@fedora:~$ sudo dnf install qemu-kvm libvirt-clients libvirt-daemon-system bridge-utils libguestfs-tools genisoimage virtinst libosinfo-bin virt-manager
+user@fedora:~$ sudo dnf install update
+user@fedora:~$ sudo reboot -h now
+</textarea>
+</pre>
+
+<p>Upon reboot and log in, we need to add our user account to the libvirt groups as a superuser.</p>
+<p>This makes it so you don't have to enter your password every time.</p>
+
+<pre>
+<textarea style="height: 71px; width: 361px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo adduser $USER libvirt    
+user@fedora:~$ sudo adduser $USER libvirt-qemu  
+user@fedora:~$ sudo reboot -h now
+</textarea>
+</pre>
+
+<p>Upon reboot again you will need to check your system's virtualization settings and verify that you can use QEMU-KVM and Virt-Manager.</p>
+<p>If your cpu allows for virtualization and it is on, the following code will show vmx or svm for the number of cores available.</p>
+<pre>
+<textarea style="height: 176px; width: 381px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ grep -o 'vmx\|svm' /proc/cpuinfo  
+svm
+svm
+svm
+svm
+svm
+svm
+svm
+svm  
+</textarea>
+</pre>
+
+<p>If nothing shows after this command, it means virtualization is not active on your machine and you'll need to activate it on the CPU.</p>
+<pre>
+
+</pre>
+
+<p>In your Fedora host system, use the dashbutton or the superkey on the keyboard ( the windows key ) then select the Virtual Manager.</p>
+<p><img src="1_select_virt_manager.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Upon starting, select the "New" VM button to start the process. It looks like a computer screen with a vm running inside it.</p>
+<p><img src="2_select_new_vm.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Since you should have the ISO downloaded, select the Local install by clicking the "Forward" button.</p>
+<p><img src="3_select_forward.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Use the browse option and move to the directory to select the ISO.</p>
+<p><img src="4_select_browse.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Once the ISO has been selected and the OS system installing section is filled, select the "Forward" button.</p>
+<p><img src="5_select_the_iso_from_location_stored.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>For memory, I use 4Gigs (4096) and 2 initial CPU cores, but the CPUs may be adjusted later. Select the "Forward" button.</p>
+<p><img src="6_set_memory_initial_cpus.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>For the full size of the system, the minimum for a GNU+Linux install is 20.0G and select the "Forward" button.</p>
+<p><img src="7_set_min_20G.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Now pick the name of the VM, but it can't have any spaces in it. Select customize and "Finish".</p>
+<p><img src="8_set_name_check_customize.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Next select the "Boot Option".</p>
+<p><img src="9_go_to_boot_options.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Check the box for "Enable Boot Options", select "SATA CDROM" and click the up arrow then click "Apply".</p>
+<p><img src="10_enable_set_sata_cdrom_as_top.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Select the NIC and choose the "e1000e" option as that will bridge it through a firewall, if you have one active. Select "Apply"</p>
+<p>then select "Begin Installation".</p>
+<p><img src="11_check_the_nat.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Once it starts up, use the up arrow and select "Start Fedora-Workstation-Live".</p>
+<p><img src="12_move_to_start.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Select install Fedora.</p>
+<p><img src="13_select_install_fedora.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Select the language and "Continue".</p>
+<p><img src="14_select_language_continue.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Go through each section and when "Begin Installation" turns blue, select it.</p>
+<p><img src="15_select_key_time_installation_destination.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>In the "Installation Destination", make sure that the Virtual Disk is check marked.</p>
+<p><img src="16_select_vda.png" alt="" style="height: 500px; width: 700px" /></p>
+<p><img src="17_select_Begin_installation.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Once all the software installs, select the "Finish Installation" button.</p>
+<p><img src="18_select_finish_installation.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>The system will boot and will need to be shut back down. Go back to the maginifying glass and down to boot options.</p>
+<p>Select the VirtIO Disk and the up arrow then unselect the SATA and the Enable Boot Menu then the "Apply".</p>
+<p><img src="19_rotated_virtIO_top.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Select the Computer button and then the "Play" button to start the virtual disk again. </p>
+<p>Select the "Start Setup" button.</p>
+<p><img src="20_begin_startup.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Uncheck the location services and automatic problem reporting then the "Next" button.</p>
+<p><img src="21_disable_services.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Select the Enable Third Party Repositories until it grays out and select the "Next" button.</p>
+<p><img src="22_enable_3rd_party_reps.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Enter your username of preference. It has to be lowercase and no spaces then click "Next" button.</p>
+<p><img src="23_create_username.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Enter then repeat your chosen password and select the "Next" button.</p>
+<p><img src="24_set_password.png" alt="" style="height: 500px; width: 700px" /></p>
+<p>Select using "Start Using Fedora Linux" and congradulations! You may now use it as a normal computer when needed.</p>
+<p><img src="25_start_using.png" alt="" style="height: 500px; width: 700px" /></p>
+
+
+
+<!--
+<pre>
+<textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
+
+</textarea>
+</pre>
+-->
+<!--
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
+
+
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>
