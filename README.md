@@ -13,6 +13,8 @@ and use off-line without the need for viewing directly from github.
 
 If you find it helpful or find an error, please reach out. Better still, clone the repo, fix the error, shoot your correction to me and share the knowledge. This wasn't meant to look pretty, just straight, to the point, and realtively lightweight.
 
+BEFORE YOU GET STARTED : ONCE IT DOWNLOADS AND YOU UNZIP IT, CHANGE THE PRIMARY DIRECTORY NAME FROM 'PERSONAL_WIKI-main' to 'PERSONAL_WIKI'.
+
 That is pretty much it.
 
 *** THIS POINT ISN'T REALLY NEEDED, BUT IT IS FUNNY TO INCLUDE ***
