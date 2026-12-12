@@ -11,8 +11,12 @@ versions of this wiki.
 This is an ever expanding resource mostly for them to being able to download
 and use off-line without the need for viewing directly from github.
 
+If you find it helpful or find an error, please reach out. Better still, clone the repo, fix the error, shoot your correction to me and share the knowledge. This wasn't meant to look pretty, just straight, to the point, and realtively lightweight.
+
 That is pretty much it.
 
+*** THIS POINT ISN'T REALLY NEEDED, BUT IT IS FUNNY TO INCLUDE ***
 NEVER AND UNDER NO INSTANCE DID I EVER USE ARTIFICIAL INTELLIGENCE OR MICROSOFT COPILOT IN ANY PROGRAMMING OR ANY GITHUB REPOSITORY.
+*** LOL ***
 
 Original-Warlord
