@@ -71,7 +71,7 @@ user@fedora:~$ sudo dnf install update && sudo dnf upgrade -y && sudo dnf autore
 <p>After reboot use the following command for applications installs :</p>
 <pre>
 <textarea style="height: 75px; width: 1110px;background-color: black; font-size: 18; color: green">
-user@fedora:~$ sudo dnf install gnucash vlc wireshark chromium audacity kden pavucontrol bluefish kleopatra emacs kate sox terminator bmon htop gparted gimp nmap ufw qemu-kvm virt-manager wget libvirt-clients libvirt-daemon-system bridge-utils libguestfs-tools genisoimage virtinst libosinfo-bin -y && sudo dnf upgrade -y && sudo dnf autoremove -y && sudo reboot -h now
+user@fedora:~$ sudo dnf install gnucash vlc wireshark chromium audacity kden pavucontrol bluefish kleopatra emacs kate sox terminator bmon htop gparted gimp nmap ufw qemu-kvm virt-manager wget libvirt-clients libvirt-daemon-system bridge-utils libguestfs-tools genisoimage virtinst libosinfo-bin @development-tools @c-development fastfetch -y && sudo dnf update -y && sudo reboot -h now
 </textarea>
 </pre>
 <pre>
@@ -79,7 +79,7 @@ user@fedora:~$ sudo dnf install gnucash vlc wireshark chromium audacity kden pav
 <p>After reboot use the Application center to install any applications that fail to install. <br>
 Below is a list of preferred applications :</p>
 <pre>
-<textarea style="height: 420px; width: 330px;background-color: black; font-size: 18; color: green">
+<textarea style="height: 455px; width: 340px;background-color: black; font-size: 18; color: green">
 Gnucash
 VLC
 Wireshark
@@ -104,6 +104,8 @@ QEMU-KVM
 Virt-Manager
 Wget
 Fastfetch
+@development-tools
+@c-development
 </textarea>
 </pre>
 <pre>
