@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>TESTS</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>AUTOSIGN SCRIPT</h1>
+<h3>ENCRYPTION AUTOSIGN SCRIPT</h3>
+<p>This wiki covers a very simple broken down Autosign script. While my actual script is cleaner, this is designed to teach how it was built and a step by step understanding of how to write one that works.</p>
+
+<h3>STEPS OF BUILD</h3>
+<p>1) Create a directory and move all items you want signed at the same time. For example, video for evidence; test.mp4 or a document you want a clear date of creation.</p>
+<p>2) Once you move that into the directory, you'll need to move the script and your user into the same directory.</p>
+<p>3) create a file and in this instance end it with the '.sh' file name. This will be important for exclusion later.</p>
+<pre>
+<textarea style="height: 30px; width: 265px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ touch autosign.sh
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>4) Change the Modifications to run it as a program on Debian or Fedora based systems.</p>
+<pre>
+<textarea style="height: 30px; width: 290px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ chmod +x auosign.sh
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>5) Open the file for programming with your favorite editor and add the she-bang for running bash on most GNU+Linux machines.</p>
+<pre>
+<textarea style="height: 30px; width: 210px;background-color: black; font-size: 18; color: green">
+#!/usr/bin/env bash
+</textarea>
+</pre>
+<pree>
+
+</pree>
+<p>6) Next we need three lines of code injected into a new document for a clearsign to attach. We use the 'echo' command to send and the '>' for the first line and '>>' for every subsequent line.</p>
+<pre>
+<textarea style="height: 155px; width: 725px;background-color: black; font-size: 18; color: green">
+#!/usr/bin/env bash
+
+echo "This document is for the clearsign signature." > clearsign.txt
+
+echo "This will serve as proof of signature." >> clearsign.txt
+
+echo "clearsign.txt is the original and clearsign.txt.asc is the signed copy." >> clearsign.txt
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>7) Next we add the gpg signing of a clearsign signature. Assuming that you're email for gpg key is a @yahoo.com email, we will use the '*@yahoo.com' call to pull from this singular key. If you use a different email, use that or change the code to public key's last 8 digits of the fingerprint.</p>
+<pre>
+<textarea style="height: 180px; width: 720px;background-color: black; font-size: 18; color: green">
+#!/usr/bin/env bash
+
+echo "This document is for the clearsign signature." > clearsign.txt
+
+echo "This will serve as proof of signature." >> clearsign.txt
+
+echo "clearsign.txt is the original and clearsign.txt.asc is the signed copy." >> clearsign.txt
+
+gpg --clearsign -u *@yahoo.com clearsign.txt
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>8) Now is where we need exclusions for the bash code to keep it from being bundled into the files being signed.</p>
+<pre>
+<textarea style="height: 260px; width: 920px;background-color: black; font-size: 18; color: green">
+#!/usr/bin/env bash
+
+echo "This document is for the clearsign signature." > clearsign.txt
+
+echo "This will serve as proof of signature." >> clearsign.txt
+
+echo "clearsign.txt is the original and clearsign.txt.asc is the signed copy." >> clearsign.txt
+
+gpg --clearsign -u *@yahoo.com clearsign.txt
+
+find . -type f -not -name "*.sh" -not -name "*.sh" -exec gpg -u *@yahoo.com --output detach.sig --detach-sig --armor {} +
+
+find . -maxdepth 1 -type f ! -name "*.sig" ! -name "*.sh" -exec gpg --verify detach.sig {} +
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>9) Lastly, you will need to include a public key version of the RSA encryption key and that is the last line of code which outputs your key. You will need to match it to the email from earlier.</p>
+<pre>
+<textarea style="height: 295px; width: 935px;background-color: black; font-size: 18; color: green">
+#!/usr/bin/env bash
+
+echo "This document is for the clearsign signature." > clearsign.txt
+
+echo "This will serve as proof of signature." >> clearsign.txt
+
+echo "clearsign.txt is the original and clearsign.txt.asc is the signed copy." >> clearsign.txt
+
+gpg --clearsign -u *@yahoo.com clearsign.txt
+
+find . -type f -not -name "*.sh" -not -name "*.sh" -exec gpg -u *@yahoo.com --output detach.sig --detach-sig --armor {} +
+
+find . -maxdepth 1 -type f ! -name "*.sig" ! -name "*.sh" -exec gpg --verify detach.sig {} +
+
+gpg --output publickey.asc --export -a *@yahoo.com
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>Once you edit the script section of the '@yahoo' to whatever email address or the last 8 digits of the fingerprint for your encryption key, save your changes.</p>
+
+<p><a href="./" style="color: blue">BASH SCRIPT DOWNLOAD</a></p>
+
+<!--
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
+<!--
+<center>
+    <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
+</center>
+-->
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>

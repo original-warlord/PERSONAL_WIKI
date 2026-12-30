@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>COMMON CMD LINE COMMANDS</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>WINDOWS COMMAND LINE COMMANDS</h1>
+<p>This is a list of commonly used Windows Command Line ( CMD ) commands to navigate the CMD and explanations of usage.</p>
+
+<h3>DIR ( LIST DIRECTORIES )</h3>
+<p>In Windows, from DOS to Current day, all drives and folders are technically referred to as "Directories" ( DIR )'s.</p>
+<p>To list the directories, use the following command :</p>
+<pre>
+<textarea style="height: 414px; width: 729px;background-color: black; font-size: 18; color: green">
+dir
+
+Once you hit enter, you'll see the following:
+A:\
+C:\
+D:\
+
+Chances are you are in the "C:\" drive, since that is what Windows calls the primary drive.
+
+If you are already in the C:\, you'll see the following :
+
+
+Volume in drive C has no label.
+Volume Serial Number is 3AF9-EA60
+
+Directory of C:\Users\user-name
+
+04/08/2025 10:21 AM <DIR>    .         
+04/08/2025 10:21 AM <DIR>    ..        
+04/08/2025 10:21 AM <DIR>    .ssh      
+04/08/2025 10:21 AM <DIR>    Desktop   
+04/08/2025 10:21 AM <DIR>    Documents 
+04/08/2025 10:21 AM <DIR>    Downloads 
+
+</textarea>
+etc
+</pre>
+
+<h3>CD ( CHANGE DIRECTORIES )</h3>
+<p>The "cd" command means "change directory".</p>
+<pre>
+To use this command, do the following :
+cd name_of_directory
+Say you the previously displayed directories in the C:/ drive ;
+
+To switch to the Desktop, do the following :
+<textarea style="height: 79px; width: 404px;background-color: black; font-size: 18; color: green">
+C:\ cd Desktop
+
+and hit enter, this will move you to the Desktop.
+</textarea>
+
+</pre>
+
+<h3>CLS ( CLOSE )</h3>
+<p>The close command in Windows is identical to the "exit" command in GNU+Linux. It will exit the command prompt.</p>
+<p>The following looks like this :</p>
+<pre>
+<textarea style="height: 19px; width: 95px;background-color: black; font-size: 18; color: green">
+C:\ cls 
+</textarea>
+</pre>
+
+<h3>MKDIR ( MAKE DIRECTORY )</h3>
+<p>The mkdir command is how you make a directory or folder.</p>
+<p>The usage of the command is as follows :</p>
+<pre>
+To make a folder called "hello"
+<textarea style="height: 24px; width: 136px;background-color: black; font-size: 18; color: green">
+C:\ mkdir hello 
+</textarea>
+</pre>
+
+<h3>MOVE ( CHANGE NAME, LOCATION, BOTH )</h3>
+<p>The move command is how you change the name, location or both of a file or folder.</p>
+<p>The usage of the command is as follows :</p>
+<pre>
+To change the name of folder called "hello" to "goodbye"
+<textarea style="height: 25px; width: 176px;background-color: black; font-size: 18; color: green">
+C:\ move hello goodbye
+</textarea>
+</pre>
+
+<h3>DEL ( DELETE )</h3>
+<P>The delete command is used to delete files and folders.</P>
+<p>The usage of the delete command is as follows :</p>
+<pre>
+To delete the folder called "hello"
+<textarea style="height: 93px; width: 494px;background-color: black; font-size: 18; color: green">
+C:\ del hello 
+
+You'll be presented with the option to delete or not and select "y" if you do or "n" if it was a mistake.
+</textarea>
+</pre>
+
+<h3> "&" </h3>
+<p>The "&" command is how you connect two commands together in cmd or a batch file.</p>
+<p>The usage of the command is as follows :</p>
+<pre>
+To make a folder called "hello" and rename it to goodbye
+<textarea style="height: 25px; width: 281px;background-color: black; font-size: 18; color: green">
+C:\ mkdir hello & move hello goodbye
+</textarea>
+</pre>
+
+<h3>IPCONFIG ( IP ADDRESS AND NETWORK CONFIGURATION BRIEF )</h3>
+<p>The ipconfig command is used to get a brief display of the overview of the internet protocol configuration.</p>
+<p>The usage of the ipconfig is as follows :</p>
+<pre>
+<textarea style="height: 239px; width: 559px;background-color: black; font-size: 18; color: green">
+C:\Users\name_of_account>ipconfig 
+
+Windows IP Configuration 
+
+Ethernet adapter Ethernet:
+
+    Connection-specific DNS Suffix  . :
+        Link-local IPv6 Address . . . . . : fi10::8bc4:6271:av6b:2cdc310
+        Link-local IPv4 Address . . . . . : 192.168.124.7
+        Subnet Mask . . . . . . . . . . . : 255.255.255.0
+        Default Gateway . . . . . . . . . : 192.168.124.1
+
+C:\Users\name_of_account 
+
+</textarea>
+</pre>
+
+
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>TESTS</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>ALPINE ARCH POST INSTALL CONFIG AND APP INSTALLER</h1>
+<h3>THE INSTALLER</h3>
+<p>The following link will auto-download the pre-built installer, but first you'll need to move it to your /home directory.</p>
+<p><a href="./alpine_setup.tgz" style="color: blue">ALPINE ARCH CONFIGURATION AND APP INSTALLER</a></p>
+<p>After you download it and move it to your /home directory, open a terminal or 'Konsole' in that directory then use the following code to 'untar' it.</p>
+<pre>
+<textarea style="height: 35px; width: 345px;background-color: black; font-size: 18; color: green">
+user@alpinelinux:~$ tar -zxvf alpine_setup.tgz
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<p>You'll now have a new directory; 'alpine_setup'. Change into that directory in your konsole.</p>
+<pre>
+<textarea style="height: 30px; width: 280px;background-color: black; font-size: 18; color: green">
+user@alpinelinux:~$ cd alpine_setup
+</textarea>
+</pre>
+<p>You'll now see 3 new files; 'alpine_arch_initial_setup', 'arch_after_install2.tgz', and 'README'</p>
+<p>The README has the following setup steps, but if you're here and reading this then you won't need it.</p>
+<pre>
+
+</pre>
+<p>Add the 'execute as a program' permissions to the 'alpine_arch_initial_setup by 'chmod'-ing it with a '+x' flag as follows.</p>
+<pre>
+<textarea style="height: 35px; width: 435px;background-color: black; font-size: 18; color: green">
+user@alpinelinux:~$ chmod +x alpine_arch_initial_setup
+</textarea>
+</pre>
+<p>Now run the setup installer with the following command.</p>
+<pre>
+<textarea style="height: 35px; width: 435px;background-color: black; font-size: 18; color: green">
+user@alpinelinux:~$ ./alpine_arch_initial_setup
+</textarea>
+</pre>
+<p>When it is finished, it will delete all the setup files and directories.</p>
+<p>It will add the newest copy of the PERSONAL_WIKI to your desktop, update scripts to your /home directory, and a directory of Wallpaper pictures to your Photos directory.</p>
+<p>This is just my way of saying 'Thank you' for using my script.</p>
+<pre>
+
+</pre>
+<p>Here is a full breakdown of the code :</p>
+<pre>
+<textarea style="height: 485px; width: 1525px;background-color: black; font-size: 18; color: green">
+   1 | #!/usr/bin/env bash
+   2 │
+   3 │ echo "Initial Setup of Alpine Arch Linux. Beginning application installation..."
+   4 │ for pkg in openssh dolphin ark chromium firefox brave libreoffice kden-live kate kleopatra audacity sox pavucontrol bat gimp vim vlc gparted htop bmon gnucash git wget pip fastfetch unzip rsync; do
+   5 │      sudo pacman -S --needed --noconfirm "$pkg" || true
+   6 │ done
+   7 │
+   8 │ echo "Configure and Enable SSH services..."
+   9 │ sudo systemctl start sshd.service && sudo systemctl enable sshd.service && systemctl status sshd.service && sudo ufw allow 22
+  10 │
+  11 │
+  12 │ echo "Downloading Personal Wiki and setting up..."
+  13 │ cd Desktop
+  14 │ wget https://github.com/original-warlord/PERSONAL_WIKI/archive/refs/heads/main.zip
+  15 │ unzip *.zip && mv PERSONAL_WIKI-main PERSONAL_WIKI
+  16 │ rm -r main.zip
+  17 │
+  18 │ echo "Configuring updaters and wallpapers"
+  19 │ cd /home/$USER/
+  20 │ tar -zxvf arch_after_install2.tgz
+  21 │ cd arch_after_install && mv archupdates.tgz /home/$USER/ && mv wallpapers.tgz /home/$USER/Pictures/
+  22 │ cd /home/$USER/ && tar -zxvf archupdates.tgz && rm -r archupdates.tgz arch_after_install alpine_arch_initial_setup alpine_install.tgz alpine_setup.tgz arch_after_install2.tgz README
+  23 │ chmod +x *update*
+  24 │ cd /home/$USER/Pictures && tar -zxvf wallpapers.tgz && rm wallpapers.tgz
+  25 │
+  26 │ echo "Updates, upgrades, and Configurations COMPLETE!"
+
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>arch_after_install2.tgz</h3>
+<p>The arch_after_install2.tgz contains a directory with two tarballs (.tgz files), one contains the directory of Wallpapers, and the other contains the update scripts.</p>
+<p>The update scripts tarball, bundles a standard update script which will reboot your system after, an update_NO_reboot script that won't reboot your system, and an update_shut script that will shutdown your system after updating.</p>
+<p>The scripts are as follows :</p>
+<pre>
+<textarea style="height: 345px; width: 350px;background-color: black; font-size: 18; color: green">
+***update***
+
+#!/usr/bin/env bash
+
+sudo pacman -Syu && sudo reboot -h now
+
+
+***update_NO_reboot***
+
+#!/usr/bin/env bash
+
+sudo pacman -Syu
+
+
+***update_shut***
+
+#!/usr/bin/env bash
+
+sudo pacman -Syu && sudo shutdown -h now
+</textarea>
+</pre>
+
+
+<!--
+<pre>
+<textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
+user@alpinelinux:~$
+</textarea>
+</pre>
+
+
+<p><img src="image.jpg" alt="description of image" style="height: 500px; width: 700px" /></p>
+-->
+<!--
+<center>
+    <img src="evil-smile-evil.gif" style="height: 500px; width: 700px;">
+</center>
+-->
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>

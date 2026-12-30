@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>APPS TO INSTALL</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>APPS TO INSTALL</h1>
+<h3>LIST OF APPS</h3>
+<p>This is the list of applications to install upon installing Debian or Fedora.</p>
+<h3>DEBIAN</h3>
+<p>First modify the sources.list for updates.</p>
+<pre>
+<textarea style="height: 160px; width: 2000px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo nano /etc/apt/sources.list
+
+Comment out the first line from :
+deb cdrom:[Debian GNU/Linux 12.9.0_Bookworm_ - Official amd64 DVD Binary -1 with firmare 2025111-10:55]/ bookworm contrib main non-free-firmware
+
+to :
+# deb cdrom:[Debian GNU/Linux 12.9.0_Bookworm_ - Official amd64 DVD Binary -1 with firmare 2025111-10:55]/ bookworm contrib main non-free-firmware
+
+</textarea>
+</pre>
+
+<p> apt-cdrom (first line )</p>
+
+<p>Prior to installing the apps through the command line, first update and upgrade then check the appstore for the distro.</p>
+<pre>
+<p>This is for Debian :</p>
+<textarea style="height: 34px; width: 415px;background-color: black; font-size: 18; color: green">
+user@debian:~$ sudo apt update && sudo apt upgrade -y
+</textarea>
+<p>This is for Fedora :</p>
+<textarea style="height: 34px; width: 294px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo dnf install update
+</textarea>
+</pre>
+<p>If the app-store doesn't have the app, then install with the appropriate distro command.</p>
+<p>Debian Install command without curly braces for the name of the application:</p>
+<pre>
+<textarea style="height: 31px; width: 382px;background-color: black; font-size: 18; color: green">
+user@debian:~$ sudo apt install {application-name}
+</textarea>
+</pre>
+<p>Fedora Install command without curly braces for the name of the application:</p>
+<pre>
+<textarea style="height: 31px; width: 382px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo dnf install {application-name}
+</textarea>
+</pre>
+<p>You can put more than one application in a row : </p>
+<pre>
+<textarea style="height: 105px; width: 767px;background-color: black; font-size: 18; color: green">
+Debian :
+use@debian:~$ sudo apt install {application 1} {application 2} {application 3} {....} {.....}
+or
+Fedora :
+user@fedora:~$ sudo dnf install {application 1} {application 2} {application 3} {....} {.....}
+</textarea>
+</pre>
+
+<pre>
+Bat
+Gnucash
+VLC
+Wireshark
+Chromium
+Brave Browser
+Audacity
+Kden video editor - replaces Openshot.
+Pavucontrol
+Bluefish
+Kleopatra
+Emacs - Almost unneccary in Fedora.
+KATE - KDE Advanced Text Editor : Better than EMACS for coding.
+sox music player
+Terminator - almost unnecessary in Fedora now. 
+bmon
+Htop
+Gparted
+GIMP - photo editors.
+nmap
+ufw
+QEMU-KVM
+Virt-Manager
+</pre>
+
+<h3>VS Codium</h3>
+<pre>
+<textarea style="height: 305px; width: 1326px;background-color: black; font-size: 18; color: green">
+In Debian :
+
+user@debian:~$ sudo apt update
+user@debian:~$ sudo apt upgrade
+user@debian:~$ sudo apt install dirmngr software-properties-common apt-transport-https curl -y
+
+user@debian:~$ curl -fSsL https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg | sudo gpg --dearmor | sudo tee /usr/share/keyrings/vscodium.gpg >/dev/null
+
+user@debian:~$ echo "deb [arch=amd64 signed-by=/usr/share/keyrings/vscodium.gpg] https://download.vscodium.com/debs vscodium main" | sudo tee /etc/apt/sources.list.d/vscodium.list
+
+user@debian:~$ sudo apt update
+
+user@debian:~$ sudo apt install codium
+
+---------
+
+In Fedora, just go to the app store.
+</textarea>
+</pre>
+
+
+
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>
