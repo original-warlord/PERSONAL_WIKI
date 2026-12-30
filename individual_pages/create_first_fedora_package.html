@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- Template designed for the use on personal directory -->
+<html lang="en">
+    <title>CREATE YOUR FIRST FEDORA PACKAGE</title>
+<body style="background-color: black;">
+<nav>
+ <a href="../Wiki_Homepage.html" style="color: blue">HOME</a>
+</nav>
+<!-- Styling for page -->
+<style>
+h1 {text-align: center;font-size: 100;color: red;}
+h3 {text-align: center;font-size: 24;color: red;}
+h4 {text-align: center;font-size: 100;color: red;}
+p {text-align: center;font-size: 18;color: green;}
+pre {text-align: center;font-size: 18;color: green;}
+</style>
+
+<h1>CREATING YOUR FIRST FEDORA PACKAGE</h1>
+
+<h3>NECESSARY PACKAGES AND APPLICATIONS NEEDED</h3>
+<p>The first thing you will need to do, is install the necessary packages and/or applications to complete this process.</p>
+<pre>
+<textarea style="height: 45px; width: 1120px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo dnf install mock gcc automake make fedora-packager rpmlint rpmdevtools @development-tools @c-development rpmdev-setuptree fastfetch
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>CONFIGURE MOCK AND USER ACCOUNT</h3>
+<p>You'll need to configure the application 'mock' to include your user in the group to use the application.</p>
+<pre>
+<textarea style="height: 35px; width: 345px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo usermod -aG mock "$USER"
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>THE BUILD</h3>
+<p>1. Use the rpm dev tools to create the build tree.</p>
+<pre>
+<textarea style="height: 35px; width: 255px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ rpmdev-setuptree
+</textarea>
+</pre>
+<p>2. Use the 'tree' command to view the rpmbuild directory and sub-directories. You'll need this command multiple times through the process.</p>
+<pre>
+<textarea style="height: 35px; width: 255px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ tree rpmbuild
+</textarea>
+</pre>
+<p>3. We are going to use the 'Hello World' type bash script program for this example.</p>
+<p>3.1. First create the script by following these steps.</p>
+<pre>
+<textarea style="height: 120px; width: 545px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ mkdir -p /tmp/hello-f45-1.0
+user@fedora:~$ cat << 'EOF' > /tmp/hello-f45-1.0/hello-f45
+> #!/usr/bin/env bash
+> echo "Hello from Fedora 45!"
+> EOF
+user@fedora:~$ chmod +x /tmp/hello-f45-1.0/hello-f45
+</textarea>
+</pre>
+<p>4. Now that we have the script, we need to tarball it, check the tree, then remove the temp file.</p>
+<pre>
+<textarea style="height: 70px; width: 640px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ tar -zcf ~/rpmbuild/SOURCES/hello-f45-1.0.tar.gz -C /tmp hello-f45-1.0
+user@fedora:~$ tree rpmbuild
+user@fedora:~$ rm -rf /tmp/hello-f45-1.0
+</textarea>
+</pre>
+<p>5. Save the package recipe to ~/rpmbuild/SPECS/hello-f45.spec file (use the SPDX license syntax such as MIT or CPL-2.0-only, matching Fedora's spec conventions).</p>
+<pre>
+<textarea style="height: 35px; width: 380px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ vim ~/rpmbuild/SPECS/hello-f45.spec
+</textarea>
+</pre>
+<p>5.1. This will be accomplished by creating the file above with vim and copy/pasting the following recipe/syntax into the file then saving it.</p>
+<pre>
+<textarea style="height: 520px; width: 595px;background-color: black; font-size: 18; color: green">
+Name:           hello-f45
+Version:        1.0
+Release:        1%{?dist}
+Summary:        Minimal example script packaged for Fedora 45
+
+License:        MIT
+URL:            https://example.com%{name}
+Source0:        %{name}-%{version}.tar.gz
+BuildArch:      noarch
+
+%description
+A small shell script demonstrating how to build an RPM package on Fedora 45.
+
+%prep
+%autosetup
+
+%build
+# Nothing to compile for a shell script.
+
+%install
+install -Dpm 0755 hello-f45 %{buildroot}%{_bindir}/hello-f45
+
+%files
+%{_bindir}/hello-f45
+
+%changelog
+* Wed Dec 30 2026 Your Name <you@example.com> - 1.0-1
+- Initial Fedora 45 package
+</textarea>
+</pre>
+<p>Once you have pasted it, you can adujust the Name and email or website address; such as a github address to the source code for others to view it.</p>
+<pre>
+
+</pre>
+<p>Now check to see if the file saved and is in the build, run the tree command again.</p>
+<pre>
+<textarea style="height: 35px; width: 235px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ tree rpmbuild
+</textarea>
+</pre>
+<p>6. Build, Check, and Install locally to verify it works.</p>
+<pre>
+<textarea style="height: 230px; width: 1060px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ rpmbuild -ba ~/rpmbuild/SPECS/hello-f45.spec
+user@fedora:~$ tree rpmbuild
+user@fedora:~$ rpmlint ~/rpmbuild/SPECS/hello-f45.spec ~/rpmbuild/SRPMS/hello-f45-*.src.rpm ~/rpmbuild/RPMS/noarch/hello-f45-*.noarch.rpm
+user@fedora:~$ tree rpmbuild
+user@fedora:~$ sudo dnf install ~/rpmbuild/RPMS/noarch/hello-f45-1.0-1.fc45.noarch.rpm
+user@fedora:~$ hello-f45
+
+You should see the result below the hello-f45 command the following :
+
+user@fedora:~$ hello-f45
+Hello from Fedora 45!
+
+</textarea>
+</pre>
+<p>7. You should have a successful test. I shows that it compiles, installs and runs correctly.</p>
+<pre>
+
+</pre>
+<h3>FINALIZE IN A MINIMAL PACKAGE</h3>
+<p>Now use 'MOCK' to rebuild missing BuildRequires that were caught in the minimal Fedora 45 environment.</p>
+<pre>
+<textarea style="height: 35px; width: 600px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ mock -r fedora-45-x86_64 ~/rpmbuild/hello-f45-1.0-1.fc45.src.rpm
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>REMOVE PACKAGE</h3>
+<p>If you want or need to remove a build package, use the following commands.</p>
+<pre>
+<textarea style="height: 70px; width: 440px;background-color: black; font-size: 18; color: green">
+user@fedora:~$ sudo dnf remove hello-f45
+user@fedora:~$ sudo rpm --verbose --erase hello-f45
+user@fedora:~$ rm -r rpmbuild
+</textarea>
+</pre>
+<pre>
+
+</pre>
+<h3>SUCCESS! CONGRATULATIONS ON YOUR FIRST FEDORA PACKAGE!</h3>
+<!--
+<pre>
+<textarea style="height: 78px; width: 216px;background-color: black; font-size: 18; color: green">
+user@fedora:~$
+</textarea>
+</pre>
+-->
+
+<h4># END OF TOPIC #</h4>
+
+</body>
+</html>
