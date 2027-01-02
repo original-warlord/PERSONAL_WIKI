@@ -130,7 +130,7 @@ cd Desktop
 and hit enter, this will move you to the Desktop.
 </pre>
 
-<h3>.. COMMAND TO CD</h3>
+<h3>".." COMMAND TO CD</h3>
 <p>With the CD command, you can use the ".." or " " options to move through folders or directories.</p>
 <p>".." moves you back one full folder or directory.</p>
 <p>" " moves you back to the home directory.</p>
@@ -189,7 +189,7 @@ username@fedora:~$
 <p>The usage of the delete command is as follows :</p>
 <pre>
 To delete the file called "test.txt"
-<textarea style="height: 61px; width: 261px;background-color: black; font-size: 18; color: green">
+<textarea style="height: 75px; width: 270px;background-color: black; font-size: 18; color: green">
 username@fedora:~$ rm test.txt 
 username@fedora:~$ ls
 username@fedora:~$ 
@@ -198,7 +198,7 @@ Unlike Windows, you will not be given a choice. The file is permanently deleted.
 
 To remove a folder/ directory. You will have to add the "-r" option for 'recursive' which deletes the files or folders
 contained inside. Say you want to delete the folder from earlier called "hello", you would use this command :
-<textarea style="height: 49px; width: 255px;background-color: black; font-size: 18; color: green">    
+<textarea style="height: 60px; width: 255px;background-color: black; font-size: 18; color: green">
 username@fedora:~$ rm -r hello 
 </textarea>
 
@@ -208,7 +208,7 @@ username@fedora:~$ rm -r hello
 <p>The ip address command is used to get a brief display of the overview of the internet protocol configuration.</p>
 <p>The usage of the ip address is as follows :</p>
 <pre>
-<textarea style="height: 312px; width: 797px;background-color: black; font-size: 18; color: green">
+<textarea style="height: 340px; width: 805px;background-color: black; font-size: 18; color: green">
 username@fedora:~$ ip address 
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -229,7 +229,27 @@ username@fedora:~$ ip address
 
 </textarea>
 </pre>
-
+<h3>SPD-SAY</h3>
+<p>SPD-SAY is a system "text to speech" in-built application that let's you type what you want the system to speak. Anything typed in quotes "" will be spoken.</p>
+<pre>
+<textarea style="height: 35px; width: 310px;background-color: black; font-size: 18; color: green">
+username@fedora:~$ spd-say "Hello"
+</textarea>
+</pre>
+<h3>XDG-OPEN</h3>
+<p>XDG-OPEN is a terminal command to open the GUI for that file. It is the GUI version of the cat or bat command for viewing the file.</p>
+<pre>
+<textarea style="height: 40px; width: 450px;background-color: black; font-size: 18; color: green">
+username@fedora:~$ xdg-open /path/to/directory/file.txt
+</textarea>
+</pre>
+<h3>SYSTEMD-INHIBIT SLEEP</h3>
+<p>SYSTEMD-INHIBIT SLEEP command will prevent the system from going to sleep for the designated timeframe.</p>
+<pre>
+<textarea style="height: 40px; width: 360px;background-color: black; font-size: 18; color: green">
+username@fedora:~$ systemd-inhibit sleep 1h
+</textarea>
+</pre>
 
 <h4># END OF TOPIC #</h4>
 
